@@ -22,7 +22,7 @@ function ServiceCard({ service }) {
                     src={image}
                     alt={title}
                     loading="lazy"
-                    className="image-zoom h-full w-full object-cover"
+                    className="reveal-photo image-zoom h-full w-full object-cover"
                     onError={(e) => {
                         e.currentTarget.style.display = 'none' // hide if the photo is missing
                     }}
@@ -33,7 +33,7 @@ function ServiceCard({ service }) {
             </div>
 
             {/* Text */}
-            <div className="flex flex-1 flex-col p-5 pt-8">
+            <div className="reveal-stagger flex flex-1 flex-col p-5 pt-8">
                 <h3 className="text-lg font-bold text-navy">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-gray-600">{description}</p>
 

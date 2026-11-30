@@ -22,7 +22,7 @@ function PackageCard({ pkg }) {
                     src={image}
                     alt={title}
                     loading="lazy"
-                    className="image-zoom h-full w-full object-cover"
+                    className="reveal-photo image-zoom h-full w-full object-cover"
                     onError={(e) => {
                         e.currentTarget.style.display = 'none' // hide if the photo is missing
                     }}
@@ -35,7 +35,7 @@ function PackageCard({ pkg }) {
             </div>
 
             {/* Text */}
-            <div className="flex flex-1 flex-col p-5">
+            <div className="reveal-stagger flex flex-1 flex-col p-5">
                 <h3 className="font-heading text-xl font-semibold text-gold">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/80">{description}</p>
 

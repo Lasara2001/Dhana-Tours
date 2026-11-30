@@ -21,7 +21,7 @@ function Hero({ onBook }) {
     return (
         <section
             id="home"
-            className="hero-scenic isolate relative flex min-h-[max(100vh,740px)] flex-col bg-cover"
+            className="hero-scenic isolate relative flex min-h-[max(100vh,740px)] flex-col overflow-hidden bg-cover"
             style={{
                 backgroundImage: "url('/images/hero.webp')",
                 backgroundPosition: 'center 20%',

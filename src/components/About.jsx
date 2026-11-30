@@ -71,7 +71,7 @@ function About() {
                                 src="/images/about.webp"
                                 alt={t('about.photoAlt')}
                                 loading="lazy"
-                                className="h-full w-full object-cover"
+                                className="reveal-photo h-full w-full object-cover"
                                 onError={(e) => {
                                     e.currentTarget.style.display = 'none'
                                 }}
@@ -102,7 +102,7 @@ function About() {
                     </div>
 
                     {/* Intro text */}
-                    <div data-reveal>
+                    <div className="reveal-stagger" data-reveal>
                         <h2 className="text-3xl font-bold leading-tight text-brand-blue md:text-4xl">
                             {t('about.title')}
                         </h2>
@@ -110,7 +110,7 @@ function About() {
                         <p className="mt-5 leading-relaxed text-navy/80">{t('about.paragraph')}</p>
 
                         {/* Stat blocks */}
-                        <div className="mt-8 grid max-w-lg grid-cols-2 gap-4">
+                        <div className="reveal-stagger mt-8 grid max-w-lg grid-cols-2 gap-4">
                             {stats.map(({ key, value }, index) => (
                                 <div key={key} className="card-lift rounded-xl bg-gold/15 px-5 py-4 hover:bg-gold/25" style={{ transitionDelay: `${index * 100}ms` }}>
                                     <p className="font-heading text-2xl font-bold text-navy">
@@ -136,7 +136,7 @@ function About() {
                             key={key}
                             data-reveal
                             style={{ transitionDelay: `${index * 70}ms` }}
-                            className="group card-lift relative overflow-hidden rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 hover:shadow-xl"
+                            className="group card-lift reveal-stagger relative overflow-hidden rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 hover:shadow-xl"
                         >
                             <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-xl text-gold transition duration-300 group-hover:bg-gold group-hover:text-navy">
                                 <Icon />

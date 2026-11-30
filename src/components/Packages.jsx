@@ -8,7 +8,7 @@ function Packages() {
     return (
         <section id="packages" className="bg-navy py-16 md:py-24">
             <div className="mx-auto max-w-7xl px-4 md:px-8">
-                <div className="text-center" data-reveal>
+                <div className="text-center reveal-stagger" data-reveal>
                     <p className="flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold">
                         <span className="h-px w-8 bg-gold" />
                         {t('packages.tag')}

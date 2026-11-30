@@ -82,14 +82,14 @@ function Footer() {
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-24 -top-28 -z-10 h-80 w-80 rounded-full bg-gold/10 blur-3xl"
             />
-            <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 md:px-8 lg:grid-cols-4 lg:gap-8">
+            <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 px-4 py-10 sm:grid-cols-2 md:px-8 xl:grid-cols-4 xl:gap-7">
                 {/* Brand */}
-                <div>
+                <div className="min-w-0 reveal-stagger" data-reveal>
                     <a href="#home" className="group inline-flex items-center gap-3">
                         <img
                             src="/images/logo.jpg"
                             alt={`${SITE.name} logo`}
-                            className="h-12 w-12 rounded-full object-cover ring-2 ring-gold/40 shadow-lg transition duration-300 group-hover:rotate-6 group-hover:ring-gold"
+                            className="reveal-photo h-12 w-12 rounded-full object-cover ring-2 ring-gold/40 shadow-lg transition duration-300 group-hover:rotate-6 group-hover:ring-gold"
                         />
                         <span className="font-heading text-xl font-semibold tracking-wide text-gold transition-colors group-hover:text-gold-light">
                             {SITE.name.toUpperCase()}
@@ -120,12 +120,12 @@ function Footer() {
                 </div>
 
                 {/* Quick links */}
-                <div>
+                <div className="min-w-0 reveal-stagger" data-reveal>
                     <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-gold">
                         <span className="h-1.5 w-1.5 rounded-full bg-gold" />
                         {t('footer.quickLinks')}
                     </h3>
-                    <ul className="mt-5 space-y-3 text-sm text-white/75">
+                    <ul className="reveal-stagger mt-4 space-y-2.5 text-sm text-white/75">
                         {quickLinks.map((link) => (
                             <li key={link.href}>
                                 <a
@@ -141,15 +141,15 @@ function Footer() {
                 </div>
 
                 {/* Contact */}
-                <div>
+                <div className="min-w-0 reveal-stagger" data-reveal>
                     <h3 className="font-heading text-lg font-bold text-white">
                         {t('footer.contactInfo')}
                     </h3>
                     <span className="mt-2 block h-1 w-12 rounded-full bg-gold" />
-                    <ul className="mt-6 space-y-5">
+                    <ul className="reveal-stagger mt-5 space-y-4">
                         {contactItems.map(({ icon: Icon, label, value, href, external }) => (
                             <li key={label} className="flex items-start gap-4">
-                                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/20 bg-white/10 text-lg text-gold transition-colors duration-300 hover:border-gold/50 hover:bg-white/15">
+                                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gold/20 bg-white/10 text-lg text-gold transition-colors duration-300 hover:border-gold/50 hover:bg-white/15">
                                     <Icon />
                                 </span>
                                 <div className="min-w-0 pt-0.5">
@@ -168,18 +168,18 @@ function Footer() {
                 </div>
 
                 {/* Map */}
-                <div>
+                <div className="min-w-0 reveal-stagger" data-reveal>
                     <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-gold">
                         <span className="h-1.5 w-1.5 rounded-full bg-gold" />
                         {t('contact.location')}
                     </h3>
-                    <div className="group relative mt-5 overflow-hidden rounded-2xl border border-white/15 bg-navy-light shadow-xl transition duration-300 hover:border-gold/40 hover:shadow-2xl">
+                    <div className="group relative mt-4 min-w-0 overflow-hidden rounded-2xl border border-white/15 bg-navy-light shadow-xl transition duration-300 hover:border-gold/40 hover:shadow-2xl">
                         <iframe
                             title={t('contact.mapTitle')}
                             src={`https://www.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&output=embed`}
                             loading="lazy"
                             referrerPolicy="no-referrer-when-downgrade"
-                            className="h-44 w-full border-0 transition-transform duration-700 group-hover:scale-105"
+                            className="reveal-photo h-44 w-full border-0 transition-transform duration-700 group-hover:scale-105"
                             allowFullScreen
                         />
                     </div>
