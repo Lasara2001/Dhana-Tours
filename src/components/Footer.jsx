@@ -42,7 +42,7 @@ function Footer() {
     const socials = Object.entries(SITE.socials).filter(([, url]) => url)
 
     return (
-        <footer className="border-t border-white/10 bg-navy">
+        <footer id="contact" className="scroll-mt-20 border-t border-white/10 bg-navy">
             <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-3 md:px-8">
                 {/* Brand */}
                 <div>
@@ -98,8 +98,19 @@ function Footer() {
                 <div>
                     <h3 className="font-semibold text-gold">{t('nav.contact')}</h3>
                     <ul className="mt-4 space-y-2 text-sm text-white/80">
-                        <li>{SITE.phone}</li>
-                        <li>{SITE.email}</li>
+                        <li>
+                            <a
+                                href={`tel:${SITE.phone.replace(/[^\d+]/g, '')}`}
+                                className="transition-colors hover:text-gold"
+                            >
+                                {SITE.phone}
+                            </a>
+                        </li>
+                        <li>
+                            <a href={`mailto:${SITE.email}`} className="transition-colors hover:text-gold">
+                                {SITE.email}
+                            </a>
+                        </li>
                         <li>{t('contact.locationValue')}</li>
                     </ul>
                 </div>

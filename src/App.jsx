@@ -5,7 +5,6 @@ import Services from './components/Services'
 import Packages from './components/Packages'
 import About from './components/About'
 import Reviews from './components/Reviews'
-import Contact from './components/Contact'
 import Footer from './components/Footer'
 import BookingModal from './components/BookingModal'
 
@@ -50,7 +49,6 @@ function App() {
         <Packages />
         <About />
         <Reviews />
-        <Contact onBook={openBooking} />
       </main>
       <Footer />
       <BookingModal
