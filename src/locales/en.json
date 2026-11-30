@@ -226,6 +226,10 @@
     },
     "footer": {
         "quickLinks": "Quick Links",
+        "contactInfo": "Contact Info",
+        "ourLocation": "Our Location",
+        "phoneNumber": "Phone Number",
+        "emailAddress": "Email Address",
         "copyright": "© {{year}} {{name}}. All rights reserved."
     },
     "booking": {

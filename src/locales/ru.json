@@ -228,6 +228,10 @@
     },
     "footer": {
         "quickLinks": "Быстрые ссылки",
+        "contactInfo": "Контактная информация",
+        "ourLocation": "Наш адрес",
+        "phoneNumber": "Номер телефона",
+        "emailAddress": "Электронная почта",
         "copyright": "© {{year}} {{name}}. Все права защищены."
     },
     "booking": {
