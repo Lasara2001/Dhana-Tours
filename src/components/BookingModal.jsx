@@ -1,14 +1,15 @@
 import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { FaTimes } from 'react-icons/fa'
 import TaxiForm from './TaxiForm'
 import TourForm from './TourForm'
 
-const tabs = [
-    { id: 'taxi', label: 'Taxi Booking' },
-    { id: 'tour', label: 'Tour Booking' },
-]
+// The tab names are in the locale files: booking.tabs.taxi and booking.tabs.tour
+const tabs = ['taxi', 'tour']
 
 function BookingModal({ open, type, onTypeChange, onClose }) {
+    const { t } = useTranslation()
+
     // While the popup is open: close on Escape, and stop the page behind it from scrolling
     useEffect(() => {
         if (!open) return
@@ -39,18 +40,18 @@ function BookingModal({ open, type, onTypeChange, onClose }) {
             <div
                 role="dialog"
                 aria-modal="true"
-                aria-label="Booking form"
+                aria-label={t('booking.dialogLabel')}
                 onClick={(e) => e.stopPropagation()}
                 className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-white/10 bg-navy-light p-5 shadow-2xl sm:rounded-2xl sm:p-7"
             >
                 <div className="flex items-start justify-between">
                     <h2 className="font-heading text-2xl font-semibold text-gold">
-                        Book with Dhana Tours
+                        {t('booking.title')}
                     </h2>
                     <button
                         type="button"
                         onClick={onClose}
-                        aria-label="Close"
+                        aria-label={t('booking.close')}
                         className="text-xl text-white/70 hover:text-white"
                     >
                         <FaTimes />
@@ -61,13 +62,13 @@ function BookingModal({ open, type, onTypeChange, onClose }) {
                 <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl bg-navy p-1">
                     {tabs.map((tab) => (
                         <button
-                            key={tab.id}
+                            key={tab}
                             type="button"
-                            onClick={() => onTypeChange(tab.id)}
-                            className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${type === tab.id ? 'bg-gold text-navy' : 'text-white/80 hover:text-white'
+                            onClick={() => onTypeChange(tab)}
+                            className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${type === tab ? 'bg-gold text-navy' : 'text-white/80 hover:text-white'
                                 }`}
                         >
-                            {tab.label}
+                            {t(`booking.tabs.${tab}`)}
                         </button>
                     ))}
                 </div>

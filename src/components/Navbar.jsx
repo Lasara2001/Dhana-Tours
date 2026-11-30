@@ -29,14 +29,14 @@ function Navbar() {
     const whatsappHref = whatsappLink('Hello Dhana Tours, I would like to make an inquiry.')
 
     return (
-        <header className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-navy/95 backdrop-blur">
+        <header className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-navy/90 shadow-lg shadow-black/10 backdrop-blur-xl">
             <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 md:h-20 md:px-8">
                 {/* Logo + name */}
-                <a href="#home" className="flex items-center gap-3">
+                <a href="#home" className="group flex items-center gap-3">
                     <img
                         src="/images/logo.jpg"
                         alt="Dhana Tours logo"
-                        className="h-12 w-12 rounded-full object-cover md:h-14 md:w-14"
+                        className="h-12 w-12 rounded-full object-cover ring-2 ring-gold/60 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105 md:h-14 md:w-14"
                     />
                     <span className="hidden font-heading text-xl font-semibold tracking-wide text-gold min-[400px]:inline md:text-2xl">
                         DHANA TOURS
@@ -50,7 +50,7 @@ function Navbar() {
                             <a
                                 href={link.href}
                                 onClick={() => handleLinkClick(link.href)}
-                                className={`border-b-2 pb-1 text-sm transition-colors hover:text-gold ${active === link.href
+                                className={`border-b-2 pb-1 text-sm transition-colors duration-300 hover:text-gold ${active === link.href
                                     ? 'border-gold text-gold'
                                     : 'border-transparent text-white'
                                     }`}
@@ -69,7 +69,7 @@ function Navbar() {
                         href={whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hidden items-center gap-2 rounded-xl border border-green-400 bg-green-700 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-green-600 lg:inline-flex"
+                        className="hidden items-center gap-2 rounded-xl border border-green-400 bg-green-700 px-5 py-2.5 text-sm font-semibold shadow-lg shadow-green-950/20 transition duration-300 hover:-translate-y-0.5 hover:bg-green-600 lg:inline-flex"
                     >
                         <FaWhatsapp className="text-lg" />
                         {t('nav.bookWhatsapp')}

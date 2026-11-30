@@ -30,7 +30,7 @@ function Contact({ onBook }) {
     return (
         <section id="contact" className="bg-cream py-16 md:py-24">
             <div className="mx-auto max-w-7xl px-4 md:px-8">
-                <div className="text-center">
+                <div className="text-center" data-reveal>
                     <p className="flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">
                         <span className="h-px w-8 bg-gold-dark" />
                         {t('contact.tag')}
@@ -45,7 +45,7 @@ function Contact({ onBook }) {
                 <div className="mt-12 grid gap-8 lg:grid-cols-2">
                     {/* Contact cards */}
                     <div className="space-y-4">
-                        {items.map(({ icon: Icon, label, value, href, external }) => {
+                        {items.map(({ icon: Icon, label, value, href, external }, index) => {
                             const content = (
                                 <>
                                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-cream text-gold-dark">
@@ -60,11 +60,13 @@ function Contact({ onBook }) {
                                 </>
                             )
                             const cardClass =
-                                'flex items-center gap-4 rounded-2xl bg-white p-4 shadow ring-1 ring-black/5'
+                                'card-lift flex items-center gap-4 rounded-2xl bg-white p-4 shadow ring-1 ring-black/5 hover:shadow-lg'
 
                             return href ? (
                                 <a
                                     key={label}
+                                    data-reveal
+                                    style={{ transitionDelay: `${index * 70}ms` }}
                                     href={href}
                                     {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                                     className={`${cardClass} transition-shadow hover:shadow-lg`}
@@ -72,7 +74,7 @@ function Contact({ onBook }) {
                                     {content}
                                 </a>
                             ) : (
-                                <div key={label} className={cardClass}>
+                                <div key={label} data-reveal style={{ transitionDelay: `${index * 70}ms` }} className={cardClass}>
                                     {content}
                                 </div>
                             )
@@ -81,14 +83,14 @@ function Contact({ onBook }) {
                         <button
                             type="button"
                             onClick={() => onBook('taxi')}
-                            className="w-full rounded-xl bg-navy px-6 py-3.5 font-semibold text-white transition-colors hover:bg-navy-light"
+                            className="w-full rounded-xl bg-navy px-6 py-3.5 font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-navy-light hover:shadow-xl"
                         >
                             {t('contact.requestBooking')}
                         </button>
                     </div>
 
                     {/* Map */}
-                    <div className="h-80 overflow-hidden rounded-2xl bg-white shadow ring-1 ring-black/5 lg:h-auto lg:min-h-[24rem]">
+                    <div data-reveal className="h-80 overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-black/5 lg:h-auto lg:min-h-[24rem]">
                         <iframe
                             title={t('contact.mapTitle')}
                             src={`https://www.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&output=embed`}

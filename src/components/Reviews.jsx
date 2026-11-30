@@ -29,7 +29,7 @@ function ReviewCard({ review }) {
     const isLong = text.length > LONG_TEXT
 
     return (
-        <article className="flex flex-col rounded-2xl border border-white/10 bg-navy-light p-6">
+        <article className="card-lift flex h-full flex-col rounded-2xl border border-white/10 bg-navy-light p-6 hover:border-gold/30 hover:shadow-xl">
             <Stars rating={review.rating} />
 
             <div className="flex-1">
@@ -92,7 +92,7 @@ function Reviews() {
     return (
         <section id="reviews" className="bg-navy py-16 md:py-24">
             <div className="mx-auto max-w-7xl px-4 md:px-8">
-                <div className="text-center">
+                <div className="text-center" data-reveal>
                     <p className="flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold">
                         <span className="h-px w-8 bg-gold" />
                         {t('reviews.tag')}
@@ -116,8 +116,10 @@ function Reviews() {
                 {reviews.length > 0 ? (
                     <>
                         <div className="mt-12 grid items-start gap-8 md:grid-cols-2 lg:grid-cols-3">
-                            {reviews.map((review) => (
-                                <ReviewCard key={review.id} review={review} />
+                            {reviews.map((review, index) => (
+                                <div key={review.id} data-reveal style={{ transitionDelay: `${index * 80}ms` }}>
+                                    <ReviewCard review={review} />
+                                </div>
                             ))}
                         </div>
 

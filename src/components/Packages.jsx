@@ -8,7 +8,7 @@ function Packages() {
     return (
         <section id="packages" className="bg-navy py-16 md:py-24">
             <div className="mx-auto max-w-7xl px-4 md:px-8">
-                <div className="text-center">
+                <div className="text-center" data-reveal>
                     <p className="flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold">
                         <span className="h-px w-8 bg-gold" />
                         {t('packages.tag')}
@@ -21,8 +21,10 @@ function Packages() {
                 </div>
 
                 <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                    {packages.map((pkg) => (
-                        <PackageCard key={pkg.id} pkg={pkg} />
+                    {packages.map((pkg, index) => (
+                        <div key={pkg.id} data-reveal style={{ transitionDelay: `${index * 80}ms` }}>
+                            <PackageCard pkg={pkg} />
+                        </div>
                     ))}
                 </div>
 

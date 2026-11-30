@@ -21,7 +21,7 @@ function Hero({ onBook }) {
     return (
         <section
             id="home"
-            className="relative flex min-h-[max(100vh,740px)] flex-col bg-cover"
+            className="hero-scenic isolate relative flex min-h-[max(100vh,740px)] flex-col bg-cover"
             style={{
                 backgroundImage: "url('/images/hero.webp')",
                 backgroundPosition: 'center 20%',
@@ -32,7 +32,7 @@ function Hero({ onBook }) {
 
             {/* Main content */}
             <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-4 pb-10 pt-28 md:px-8">
-                <div className="max-w-xl">
+                <div className="hero-copy max-w-xl">
                     <p className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-gold sm:text-sm">
                         <span className="h-px w-8 shrink-0 bg-gold" />
                         {t('hero.tagline')}
@@ -54,7 +54,7 @@ function Hero({ onBook }) {
                         <button
                             type="button"
                             onClick={() => onBook('taxi')}
-                            className="inline-flex items-center gap-3 rounded-xl bg-gold px-7 py-3 text-sm font-semibold text-navy transition-colors hover:bg-gold-light"
+                            className="inline-flex items-center gap-3 rounded-xl bg-gold px-7 py-3 text-sm font-semibold text-navy shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:bg-gold-light hover:shadow-xl"
                         >
                             {t('hero.taxiBooking')}
                             <FaArrowRight />
@@ -62,7 +62,7 @@ function Hero({ onBook }) {
                         <button
                             type="button"
                             onClick={() => onBook('tour')}
-                            className="inline-flex items-center gap-3 rounded-xl border border-gold bg-white/10 px-7 py-3 text-sm font-semibold backdrop-blur transition-colors hover:bg-gold hover:text-navy"
+                            className="inline-flex items-center gap-3 rounded-xl border border-gold bg-white/10 px-7 py-3 text-sm font-semibold backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-gold hover:text-navy"
                         >
                             {t('hero.tourBooking')}
                             <FaArrowRight />
@@ -75,7 +75,7 @@ function Hero({ onBook }) {
             <div className="relative z-10 border-t border-white/10 bg-navy/70 backdrop-blur">
                 <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-5 md:grid-cols-4 md:px-8">
                     {features.map(({ icon: Icon, key }) => (
-                        <li key={key} className="flex items-center gap-3">
+                        <li key={key} className="hero-feature flex items-center gap-3">
                             <Icon className="shrink-0 text-xl text-gold" />
                             <span className="text-xs leading-tight text-white/90">
                                 {t(`hero.features.${key}`)}

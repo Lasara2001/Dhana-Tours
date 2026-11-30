@@ -24,4 +24,155 @@ body {
   font-family: var(--font-body);
   background-color: var(--color-navy);
   color: white;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  color: var(--color-navy);
+  background: var(--color-gold-light);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+[data-reveal] {
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.motion-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.motion-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-scenic::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: inherit;
+  background-position: inherit;
+  background-size: cover;
+  content: '';
+  animation: scenic-drift 26s ease-in-out infinite alternate;
+}
+
+.hero-copy > * {
+  animation: hero-rise 800ms both;
+}
+
+.hero-copy > *:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.hero-copy > *:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.hero-copy > *:nth-child(4) {
+  animation-delay: 360ms;
+}
+
+.hero-feature {
+  animation: feature-rise 700ms both;
+}
+
+.hero-feature:nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.hero-feature:nth-child(3) {
+  animation-delay: 200ms;
+}
+
+.hero-feature:nth-child(4) {
+  animation-delay: 300ms;
+}
+
+.card-lift {
+  transition:
+    transform 350ms ease,
+    box-shadow 350ms ease,
+    border-color 350ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-7px);
+}
+
+.image-zoom {
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.group:hover .image-zoom {
+  transform: scale(1.06);
+}
+
+.float-gentle {
+  animation: float-gentle 5s ease-in-out infinite;
+}
+
+@keyframes scenic-drift {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes feature-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .motion-ready [data-reveal]:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
 }

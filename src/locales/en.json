@@ -227,5 +227,69 @@
     "footer": {
         "quickLinks": "Quick Links",
         "copyright": "© {{year}} {{name}}. All rights reserved."
+    },
+    "booking": {
+        "title": "Book with Dhana Tours",
+        "close": "Close",
+        "dialogLabel": "Booking form",
+        "tabs": {
+            "taxi": "Taxi Booking",
+            "tour": "Tour Booking"
+        },
+        "common": {
+            "name": "Your name",
+            "namePlaceholder": "e.g. Anna Smith",
+            "date": "Date",
+            "time": "Time",
+            "passengers": "Passengers",
+            "luggage": "Luggage (bags)",
+            "childSeat": "I need a child seat",
+            "notesOptional": "Notes (optional)"
+        },
+        "taxi": {
+            "service": "Service",
+            "services": {
+                "airportPickup": "Airport pickup (one way)",
+                "airportDropoff": "Airport drop-off (one way)",
+                "airportBoth": "Airport pickup & drop-off (both ways)",
+                "pointToPoint": "Point to point transfer (one way)",
+                "roundTrip": "Round trip (go and return)"
+            },
+            "pickup": "Pickup location",
+            "pickupPlaceholder": "Airport, hotel, address",
+            "dropoff": "Drop-off location",
+            "dropoffPlaceholder": "Hotel, city, address",
+            "returnDate": "Return date",
+            "returnTime": "Return time",
+            "notesPlaceholder": "Flight number, special requests...",
+            "submit": "Send Taxi Request on WhatsApp"
+        },
+        "tour": {
+            "tour": "Tour",
+            "chooseTour": "Choose a tour",
+            "customTour": "Customized tour (tell us your ideas)",
+            "startDate": "Start date",
+            "travelers": "Travelers",
+            "pickup": "Pickup location",
+            "pickupPlaceholder": "Hotel, city or airport",
+            "notesPlaceholder": "Interests, places to include, special requests...",
+            "submit": "Send Tour Request on WhatsApp"
+        },
+        "errors": {
+            "nameRequired": "Please enter your name.",
+            "pickupRequired": "Please enter the pickup location.",
+            "dropoffRequired": "Please enter the drop-off location.",
+            "dateRequired": "Please choose a date.",
+            "datePast": "The date cannot be in the past.",
+            "timeRequired": "Please choose a time.",
+            "passengersRange": "Passengers must be between {{min}} and {{max}}.",
+            "travelersRange": "Travelers must be between {{min}} and {{max}}.",
+            "luggageRange": "Luggage must be between {{min}} and {{max}}.",
+            "returnDateRequired": "Please choose the return date.",
+            "returnDateBefore": "The return date cannot be before the first date.",
+            "returnTimeRequired": "Please choose the return time.",
+            "tourRequired": "Please choose a tour.",
+            "tourPickupRequired": "Please enter where we should pick you up."
+        }
     }
 }

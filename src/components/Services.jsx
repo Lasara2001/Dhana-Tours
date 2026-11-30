@@ -8,7 +8,7 @@ function Services() {
     return (
         <section id="services" className="bg-cream py-16 md:py-24">
             <div className="mx-auto max-w-7xl px-4 md:px-8">
-                <div className="text-center">
+                <div className="text-center" data-reveal>
                     <p className="flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">
                         <span className="h-px w-8 bg-gold-dark" />
                         {t('services.tag')}
@@ -21,8 +21,10 @@ function Services() {
                 </div>
 
                 <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                    {services.map((service) => (
-                        <ServiceCard key={service.id} service={service} />
+                    {services.map((service, index) => (
+                        <div key={service.id} data-reveal style={{ transitionDelay: `${index * 80}ms` }}>
+                            <ServiceCard service={service} />
+                        </div>
                     ))}
                 </div>
             </div>

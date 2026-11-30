@@ -5,21 +5,33 @@ export function todayISO() {
     return local.toISOString().split('T')[0]
 }
 
-// Taxi services. roundTrip: true means the form also asks for a return date and time
+// Limits. Change them to match the size of your vehicle.
+const MAX_PASSENGERS = 20
+const MAX_TRAVELERS = 30
+const MAX_LUGGAGE = 30
+
+// Taxi services.
+// "id" is used for the translated name in the locale files (booking.taxi.services.<id>).
+// "label" stays in English: it goes into the WhatsApp message sent to the business.
+// roundTrip: true means the form also asks for a return date and time.
 export const taxiServices = [
-    { label: 'Airport pickup (one way)', roundTrip: false },
-    { label: 'Airport drop-off (one way)', roundTrip: false },
-    { label: 'Airport pickup & drop-off (both ways)', roundTrip: true },
-    { label: 'Point to point transfer (one way)', roundTrip: false },
-    { label: 'Round trip (go and return)', roundTrip: true },
+    { id: 'airportPickup', label: 'Airport pickup (one way)', roundTrip: false },
+    { id: 'airportDropoff', label: 'Airport drop-off (one way)', roundTrip: false },
+    { id: 'airportBoth', label: 'Airport pickup & drop-off (both ways)', roundTrip: true },
+    { id: 'pointToPoint', label: 'Point to point transfer (one way)', roundTrip: false },
+    { id: 'roundTrip', label: 'Round trip (go and return)', roundTrip: true },
 ]
 
-export function isRoundTrip(service) {
-    return taxiServices.some((s) => s.label === service && s.roundTrip)
+export function isRoundTrip(serviceId) {
+    return taxiServices.some((s) => s.id === serviceId && s.roundTrip)
+}
+
+function serviceLabel(serviceId) {
+    return taxiServices.find((s) => s.id === serviceId)?.label ?? serviceId
 }
 
 export const taxiInitial = {
-    service: taxiServices[0].label,
+    service: taxiServices[0].id,
     name: '',
     pickup: '',
     dropoff: '',
@@ -37,84 +49,93 @@ export const tourInitial = {
     name: '',
     tour: '',
     date: '',
-    passengers: '2',
+    travelers: '2',
     luggage: '2',
     childSeat: false,
     pickup: '',
     notes: '',
 }
 
+// An error is { key, values }. "key" points to booking.errors.<key> in the locale files.
+function makeError(key, values) {
+    return { key, values }
+}
+
+// Turns an error into text in the visitor's language (t comes from useTranslation)
+export function translateError(t, error) {
+    return error ? t(`booking.errors.${error.key}`, error.values) : undefined
+}
+
 function checkDate(date) {
-    if (!date) return 'Please choose a date.'
-    if (date < todayISO()) return 'The date cannot be in the past.'
-    return ''
+    if (!date) return makeError('dateRequired')
+    if (date < todayISO()) return makeError('datePast')
+    return null
 }
 
-function checkCount(value, max, label) {
+function checkCount(value, min, max, key) {
     const n = Number(value)
-    if (!Number.isInteger(n) || n < 1 || n > max) {
-        return `${label} must be between 1 and ${max}.`
+    if (value === '' || !Number.isInteger(n) || n < min || n > max) {
+        return makeError(key, { min, max })
     }
-    return ''
-}
-// Luggage can be 0, so it has its own check
-function checkLuggage(value) {
-    const n = Number(value)
-    if (value === '' || !Number.isInteger(n) || n < 0 || n > 30) {
-        return 'Luggage must be between 0 and 30.'
-    }
-    return ''
+    return null
 }
 
-// Each validate function returns an object like { name: 'message' }.
+// Each validate function returns an object like { name: { key: 'nameRequired' } }.
 // An empty object means the form is valid.
 export function validateTaxi(v) {
     const errors = {}
-    if (!v.name.trim()) errors.name = 'Please enter your name.'
-    if (!v.pickup.trim()) errors.pickup = 'Please enter the pickup location.'
-    if (!v.dropoff.trim()) errors.dropoff = 'Please enter the drop-off location.'
+    if (!v.name.trim()) errors.name = makeError('nameRequired')
+    if (!v.pickup.trim()) errors.pickup = makeError('pickupRequired')
+    if (!v.dropoff.trim()) errors.dropoff = makeError('dropoffRequired')
+
     const dateError = checkDate(v.date)
     if (dateError) errors.date = dateError
-    if (!v.time) errors.time = 'Please choose a time.'
-    const countError = checkCount(v.passengers, 20, 'Passengers')
-    if (countError) errors.passengers = countError
-    const luggageError = checkLuggage(v.luggage)
+
+    if (!v.time) errors.time = makeError('timeRequired')
+
+    const passengersError = checkCount(v.passengers, 1, MAX_PASSENGERS, 'passengersRange')
+    if (passengersError) errors.passengers = passengersError
+
+    const luggageError = checkCount(v.luggage, 0, MAX_LUGGAGE, 'luggageRange')
     if (luggageError) errors.luggage = luggageError
 
     // Return trip fields are only checked for round-trip services
     if (isRoundTrip(v.service)) {
         if (!v.returnDate) {
-            errors.returnDate = 'Please choose the return date.'
+            errors.returnDate = makeError('returnDateRequired')
         } else if (v.date && v.returnDate < v.date) {
-            errors.returnDate = 'The return date cannot be before the first date.'
+            errors.returnDate = makeError('returnDateBefore')
         }
-        if (!v.returnTime) errors.returnTime = 'Please choose the return time.'
+        if (!v.returnTime) errors.returnTime = makeError('returnTimeRequired')
     }
     return errors
 }
 
 export function validateTour(v) {
     const errors = {}
-    if (!v.name.trim()) errors.name = 'Please enter your name.'
-    if (!v.tour) errors.tour = 'Please choose a tour.'
+    if (!v.name.trim()) errors.name = makeError('nameRequired')
+    if (!v.tour) errors.tour = makeError('tourRequired')
+
     const dateError = checkDate(v.date)
     if (dateError) errors.date = dateError
-    const countError = checkCount(v.passengers, 30, 'Passengers')
-    if (countError) errors.passengers = countError
-    const luggageError = checkLuggage(v.luggage)
+
+    const travelersError = checkCount(v.travelers, 1, MAX_TRAVELERS, 'travelersRange')
+    if (travelersError) errors.travelers = travelersError
+
+    const luggageError = checkCount(v.luggage, 0, MAX_LUGGAGE, 'luggageRange')
     if (luggageError) errors.luggage = luggageError
 
-    if (!v.pickup.trim()) errors.pickup = 'Please enter where we should pick you up.'
+    if (!v.pickup.trim()) errors.pickup = makeError('tourPickupRequired')
     return errors
 }
 
-// Builds the text that will be sent on WhatsApp
+// Builds the text that will be sent on WhatsApp. It stays in English for the business.
 export function buildTaxiMessage(v) {
     return [
         'Hello Dhana Tours, I would like to book a taxi.',
         '',
         `Name: ${v.name.trim()}`,
-        `Service: ${v.service}`,
+        `Service: ${serviceLabel(v.service)}`,
         `Pickup: ${v.pickup.trim()}`,
         `Drop-off: ${v.dropoff.trim()}`,
         `Date: ${v.date}`,
@@ -138,7 +159,7 @@ export function buildTourMessage(v) {
         `Name: ${v.name.trim()}`,
         `Tour: ${v.tour}`,
         `Start date: ${v.date}`,
-        `Passengers: ${v.passengers}`,
+        `Travelers: ${v.travelers}`,
         `Luggage: ${v.luggage}`,
         `Child seat: ${v.childSeat ? 'Yes' : 'No'}`,
         `Pickup: ${v.pickup.trim()}`,

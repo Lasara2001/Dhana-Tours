@@ -64,7 +64,7 @@ function About() {
                 {/* Photo + intro (items-start keeps both tops level) */}
                 <div className="grid gap-10 lg:grid-cols-[2fr_3fr] lg:items-start lg:gap-16">
                     {/* Photo with a gold frame behind it */}
-                    <div className="relative mb-4 mr-4">
+                    <div className="relative mb-4 mr-4" data-reveal>
                         <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-2xl border-2 border-gold-dark/50" />
                         <div className="relative z-10 h-64 overflow-hidden rounded-2xl bg-navy-light shadow-lg sm:h-72 lg:h-80">
                             <img
@@ -81,7 +81,7 @@ function About() {
                         {/* Top-left badge: Google rating */}
                         <FloatingBadge
                             icon={FaStar}
-                            position="-top-4 left-4"
+                            position="-top-4 left-4 float-gentle"
                             href={SITE.googleReviewsUrl}
                         >
                             <p className="flex items-center gap-1.5 text-sm font-bold text-navy">
@@ -102,7 +102,7 @@ function About() {
                     </div>
 
                     {/* Intro text */}
-                    <div>
+                    <div data-reveal>
                         <h2 className="text-3xl font-bold leading-tight text-brand-blue md:text-4xl">
                             {t('about.title')}
                         </h2>
@@ -111,8 +111,8 @@ function About() {
 
                         {/* Stat blocks */}
                         <div className="mt-8 grid max-w-lg grid-cols-2 gap-4">
-                            {stats.map(({ key, value }) => (
-                                <div key={key} className="rounded-xl bg-gold/15 px-5 py-4">
+                            {stats.map(({ key, value }, index) => (
+                                <div key={key} className="card-lift rounded-xl bg-gold/15 px-5 py-4 hover:bg-gold/25" style={{ transitionDelay: `${index * 100}ms` }}>
                                     <p className="font-heading text-2xl font-bold text-navy">
                                         {value}
                                     </p>
@@ -126,15 +126,17 @@ function About() {
                 </div>
 
                 {/* Why choose us */}
-                <h3 className="mt-20 text-center font-heading text-2xl font-semibold text-navy md:text-3xl">
+                <h3 className="mt-20 text-center font-heading text-2xl font-semibold text-navy md:text-3xl" data-reveal>
                     {t('about.whyTitle')}
                 </h3>
 
                 <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {features.map(({ icon: Icon, key }) => (
+                    {features.map(({ icon: Icon, key }, index) => (
                         <li
                             key={key}
-                            className="group relative overflow-hidden rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                            data-reveal
+                            style={{ transitionDelay: `${index * 70}ms` }}
+                            className="group card-lift relative overflow-hidden rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 hover:shadow-xl"
                         >
                             <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-xl text-gold transition duration-300 group-hover:bg-gold group-hover:text-navy">
                                 <Icon />

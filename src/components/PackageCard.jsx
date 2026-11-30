@@ -15,14 +15,14 @@ function PackageCard({ pkg }) {
     const message = `Hello Dhana Tours, I am interested in the "${pkg.title}" tour (${pkg.duration}). Could you please share the price and details?`
 
     return (
-        <article className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-navy-light shadow-lg">
+        <article className="group card-lift flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-navy-light shadow-lg hover:border-gold/40 hover:shadow-2xl">
             {/* Photo + duration badge */}
             <div className="relative h-52 bg-navy">
                 <img
                     src={image}
                     alt={title}
                     loading="lazy"
-                    className="h-full w-full object-cover"
+                    className="image-zoom h-full w-full object-cover"
                     onError={(e) => {
                         e.currentTarget.style.display = 'none' // hide if the photo is missing
                     }}

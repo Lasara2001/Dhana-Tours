@@ -15,14 +15,14 @@ function ServiceCard({ service }) {
     const features = Array.isArray(featureList) ? featureList : []
 
     return (
-        <article className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-black/5">
+        <article className="group card-lift flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-black/5 hover:shadow-2xl">
             {/* Photo + icon badge */}
             <div className="relative h-44 bg-navy-light">
                 <img
                     src={image}
                     alt={title}
                     loading="lazy"
-                    className="h-full w-full object-cover"
+                    className="image-zoom h-full w-full object-cover"
                     onError={(e) => {
                         e.currentTarget.style.display = 'none' // hide if the photo is missing
                     }}
