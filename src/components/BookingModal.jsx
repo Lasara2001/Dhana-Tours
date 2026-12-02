@@ -73,7 +73,13 @@ function BookingModal({ open, type, onTypeChange, onClose }) {
                     ))}
                 </div>
 
-                <div className="mt-5">{type === 'taxi' ? <TaxiForm /> : <TourForm />}</div>
+                <div className="mt-5">
+                    {type === 'taxi' ? (
+                        <TaxiForm idPrefix="modal-taxi" />
+                    ) : (
+                        <TourForm idPrefix="modal-tour" />
+                    )}
+                </div>
             </div>
         </div>
     )

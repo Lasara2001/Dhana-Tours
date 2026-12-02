@@ -10,6 +10,7 @@ const links = [
     { key: 'home', href: '#home' },
     { key: 'services', href: '#services' },
     { key: 'packages', href: '#packages' },
+    { key: 'reservations', href: '#reservations' },
     { key: 'about', href: '#about' },
     { key: 'reviews', href: '#reviews' },
     { key: 'contact', href: '#contact' },

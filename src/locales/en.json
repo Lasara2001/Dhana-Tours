@@ -3,6 +3,7 @@
         "home": "Home",
         "services": "Our Services",
         "packages": "Tour Packages",
+        "reservations": "Reservations",
         "about": "About Us",
         "reviews": "Reviews",
         "contact": "Contact",
@@ -221,6 +222,11 @@
         "locationValue": "Weligama, Sri Lanka",
         "requestBooking": "Request a Booking",
         "mapTitle": "Dhana Tours location map"
+    },
+    "reservations": {
+        "tag": "Reservations",
+        "title": "Book Your Sri Lanka Journey",
+        "subtitle": "Choose a private tour or taxi transfer, share your travel details, and send your request directly to us on WhatsApp."
     },
     "footer": {
         "quickLinks": "Quick Links",

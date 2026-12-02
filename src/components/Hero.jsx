@@ -51,22 +51,22 @@ function Hero({ onBook }) {
                     </p>
 
                     <div className="mt-8 flex flex-wrap gap-4">
-                        <button
-                            type="button"
+                        <a
+                            href="#reservations"
                             onClick={() => onBook('taxi')}
                             className="inline-flex items-center gap-3 rounded-xl bg-gold px-7 py-3 text-sm font-semibold text-navy shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:bg-gold-light hover:shadow-xl"
                         >
                             {t('hero.taxiBooking')}
                             <FaArrowRight />
-                        </button>
-                        <button
-                            type="button"
+                        </a>
+                        <a
+                            href="#reservations"
                             onClick={() => onBook('tour')}
                             className="inline-flex items-center gap-3 rounded-xl border border-gold bg-white/10 px-7 py-3 text-sm font-semibold backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-gold hover:text-navy"
                         >
                             {t('hero.tourBooking')}
                             <FaArrowRight />
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>

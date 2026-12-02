@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { FaWhatsapp } from 'react-icons/fa'
 import FormField, { CheckboxField, inputClass } from './FormField'
 import {
@@ -6,11 +7,13 @@ import {
     validateTour,
     buildTourMessage,
     todayISO,
+    translateError,
 } from '../utils/booking'
 import { whatsappLink } from '../config/site'
 import { packages } from '../data/packages'
 
-function TourForm() {
+function TourForm({ idPrefix = 'tour' }) {
+    const { t } = useTranslation()
     const [values, setValues] = useState(tourInitial)
     const [errors, setErrors] = useState({})
 
@@ -31,41 +34,53 @@ function TourForm() {
 
     return (
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
-            <FormField label="Your name" htmlFor="tour-name" error={errors.name}>
+            <FormField
+                label={t('booking.common.name')}
+                htmlFor={`${idPrefix}-name`}
+                error={translateError(t, errors.name)}
+            >
                 <input
-                    id="tour-name"
+                    id={`${idPrefix}-name`}
                     name="name"
                     type="text"
                     maxLength={60}
                     value={values.name}
                     onChange={handleChange}
                     className={inputClass}
-                    placeholder="e.g. Anna Smith"
+                    placeholder={t('booking.common.namePlaceholder')}
                 />
             </FormField>
 
-            <FormField label="Tour" htmlFor="tour" error={errors.tour}>
+            <FormField
+                label={t('booking.tour.tour')}
+                htmlFor={`${idPrefix}-tour`}
+                error={translateError(t, errors.tour)}
+            >
                 <select
-                    id="tour"
+                    id={`${idPrefix}-tour`}
                     name="tour"
                     value={values.tour}
                     onChange={handleChange}
                     className={inputClass}
                 >
-                    <option value="">Choose a tour</option>
+                    <option value="">{t('booking.tour.chooseTour')}</option>
                     {packages.map((pkg) => (
                         <option key={pkg.id} value={`${pkg.title} (${pkg.duration})`}>
-                            {pkg.title} ({pkg.duration})
+                            {t(`packages.items.${pkg.id}.title`)} ({pkg.duration})
                         </option>
                     ))}
-                    <option value="Customized tour">Customized tour (tell us your ideas)</option>
+                    <option value="Customized tour">{t('booking.tour.customTour')}</option>
                 </select>
             </FormField>
 
             <div className="grid gap-4 sm:grid-cols-3">
-                <FormField label="Start date" htmlFor="tour-date" error={errors.date}>
+                <FormField
+                    label={t('booking.tour.startDate')}
+                    htmlFor={`${idPrefix}-date`}
+                    error={translateError(t, errors.date)}
+                >
                     <input
-                        id="tour-date"
+                        id={`${idPrefix}-date`}
                         name="date"
                         type="date"
                         min={todayISO()}
@@ -74,21 +89,29 @@ function TourForm() {
                         className={inputClass}
                     />
                 </FormField>
-                <FormField label="Passengers" htmlFor="passengers" error={errors.passengers}>
+                <FormField
+                    label={t('booking.tour.travelers')}
+                    htmlFor={`${idPrefix}-travelers`}
+                    error={translateError(t, errors.travelers)}
+                >
                     <input
-                        id="passengers"
-                        name="passengers"
+                        id={`${idPrefix}-travelers`}
+                        name="travelers"
                         type="number"
                         min={1}
                         max={30}
-                        value={values.passengers}
+                        value={values.travelers}
                         onChange={handleChange}
                         className={inputClass}
                     />
                 </FormField>
-                <FormField label="Luggage (bags)" htmlFor="tour-luggage" error={errors.luggage}>
+                <FormField
+                    label={t('booking.common.luggage')}
+                    htmlFor={`${idPrefix}-luggage`}
+                    error={translateError(t, errors.luggage)}
+                >
                     <input
-                        id="tour-luggage"
+                        id={`${idPrefix}-luggage`}
                         name="luggage"
                         type="number"
                         min={0}
@@ -100,37 +123,41 @@ function TourForm() {
                 </FormField>
             </div>
 
-            <FormField label="Pickup location" htmlFor="tour-pickup" error={errors.pickup}>
+            <FormField
+                label={t('booking.tour.pickup')}
+                htmlFor={`${idPrefix}-pickup`}
+                error={translateError(t, errors.pickup)}
+            >
                 <input
-                    id="tour-pickup"
+                    id={`${idPrefix}-pickup`}
                     name="pickup"
                     type="text"
                     maxLength={120}
                     value={values.pickup}
                     onChange={handleChange}
                     className={inputClass}
-                    placeholder="Hotel, city or airport"
+                    placeholder={t('booking.tour.pickupPlaceholder')}
                 />
             </FormField>
 
             <CheckboxField
-                id="tour-childSeat"
+                id={`${idPrefix}-childSeat`}
                 name="childSeat"
-                label="I need a child seat"
+                label={t('booking.common.childSeat')}
                 checked={values.childSeat}
                 onChange={handleChange}
             />
 
-            <FormField label="Notes (optional)" htmlFor="tour-notes">
+            <FormField label={t('booking.common.notesOptional')} htmlFor={`${idPrefix}-notes`}>
                 <textarea
-                    id="tour-notes"
+                    id={`${idPrefix}-notes`}
                     name="notes"
                     rows={3}
                     maxLength={300}
                     value={values.notes}
                     onChange={handleChange}
                     className={inputClass}
-                    placeholder="Interests, places to include, special requests..."
+                    placeholder={t('booking.tour.notesPlaceholder')}
                 />
             </FormField>
 
@@ -139,7 +166,7 @@ function TourForm() {
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 font-semibold text-navy transition-colors hover:bg-gold-light"
             >
                 <FaWhatsapp className="text-lg" />
-                Send Tour Request on WhatsApp
+                {t('booking.tour.submit')}
             </button>
         </form>
     )

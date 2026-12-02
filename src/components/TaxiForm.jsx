@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { FaWhatsapp } from 'react-icons/fa'
 import FormField, { CheckboxField, inputClass } from './FormField'
 import {
@@ -8,10 +9,12 @@ import {
     validateTaxi,
     buildTaxiMessage,
     todayISO,
+    translateError,
 } from '../utils/booking'
 import { whatsappLink } from '../config/site'
 
-function TaxiForm() {
+function TaxiForm({ idPrefix = 'taxi' }) {
+    const { t } = useTranslation()
     const [values, setValues] = useState(taxiInitial)
     const [errors, setErrors] = useState({})
 
@@ -32,66 +35,82 @@ function TaxiForm() {
 
     return (
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
-            <FormField label="Service" htmlFor="service">
+            <FormField label={t('booking.taxi.service')} htmlFor={`${idPrefix}-service`}>
                 <select
-                    id="service"
+                    id={`${idPrefix}-service`}
                     name="service"
                     value={values.service}
                     onChange={handleChange}
                     className={inputClass}
                 >
                     {taxiServices.map((s) => (
-                        <option key={s.label} value={s.label}>
-                            {s.label}
+                        <option key={s.id} value={s.id}>
+                            {t(`booking.taxi.services.${s.id}`)}
                         </option>
                     ))}
                 </select>
             </FormField>
 
-            <FormField label="Your name" htmlFor="name" error={errors.name}>
+            <FormField
+                label={t('booking.common.name')}
+                htmlFor={`${idPrefix}-name`}
+                error={translateError(t, errors.name)}
+            >
                 <input
-                    id="name"
+                    id={`${idPrefix}-name`}
                     name="name"
                     type="text"
                     maxLength={60}
                     value={values.name}
                     onChange={handleChange}
                     className={inputClass}
-                    placeholder="e.g. Anna Smith"
+                    placeholder={t('booking.common.namePlaceholder')}
                 />
             </FormField>
 
             <div className="grid gap-4 sm:grid-cols-2">
-                <FormField label="Pickup location" htmlFor="pickup" error={errors.pickup}>
+                <FormField
+                    label={t('booking.taxi.pickup')}
+                    htmlFor={`${idPrefix}-pickup`}
+                    error={translateError(t, errors.pickup)}
+                >
                     <input
-                        id="pickup"
+                        id={`${idPrefix}-pickup`}
                         name="pickup"
                         type="text"
                         maxLength={120}
                         value={values.pickup}
                         onChange={handleChange}
                         className={inputClass}
-                        placeholder="Airport, hotel, address"
+                        placeholder={t('booking.taxi.pickupPlaceholder')}
                     />
                 </FormField>
-                <FormField label="Drop-off location" htmlFor="dropoff" error={errors.dropoff}>
+                <FormField
+                    label={t('booking.taxi.dropoff')}
+                    htmlFor={`${idPrefix}-dropoff`}
+                    error={translateError(t, errors.dropoff)}
+                >
                     <input
-                        id="dropoff"
+                        id={`${idPrefix}-dropoff`}
                         name="dropoff"
                         type="text"
                         maxLength={120}
                         value={values.dropoff}
                         onChange={handleChange}
                         className={inputClass}
-                        placeholder="Hotel, city, address"
+                        placeholder={t('booking.taxi.dropoffPlaceholder')}
                     />
                 </FormField>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-                <FormField label="Date" htmlFor="date" error={errors.date}>
+                <FormField
+                    label={t('booking.common.date')}
+                    htmlFor={`${idPrefix}-date`}
+                    error={translateError(t, errors.date)}
+                >
                     <input
-                        id="date"
+                        id={`${idPrefix}-date`}
                         name="date"
                         type="date"
                         min={todayISO()}
@@ -100,9 +119,13 @@ function TaxiForm() {
                         className={inputClass}
                     />
                 </FormField>
-                <FormField label="Time" htmlFor="time" error={errors.time}>
+                <FormField
+                    label={t('booking.common.time')}
+                    htmlFor={`${idPrefix}-time`}
+                    error={translateError(t, errors.time)}
+                >
                     <input
-                        id="time"
+                        id={`${idPrefix}-time`}
                         name="time"
                         type="time"
                         value={values.time}
@@ -115,9 +138,13 @@ function TaxiForm() {
             {/* Only shown for round-trip services */}
             {isRoundTrip(values.service) && (
                 <div className="grid gap-4 sm:grid-cols-2">
-                    <FormField label="Return date" htmlFor="returnDate" error={errors.returnDate}>
+                    <FormField
+                        label={t('booking.taxi.returnDate')}
+                        htmlFor={`${idPrefix}-returnDate`}
+                        error={translateError(t, errors.returnDate)}
+                    >
                         <input
-                            id="returnDate"
+                            id={`${idPrefix}-returnDate`}
                             name="returnDate"
                             type="date"
                             min={values.date || todayISO()}
@@ -126,9 +153,13 @@ function TaxiForm() {
                             className={inputClass}
                         />
                     </FormField>
-                    <FormField label="Return time" htmlFor="returnTime" error={errors.returnTime}>
+                    <FormField
+                        label={t('booking.taxi.returnTime')}
+                        htmlFor={`${idPrefix}-returnTime`}
+                        error={translateError(t, errors.returnTime)}
+                    >
                         <input
-                            id="returnTime"
+                            id={`${idPrefix}-returnTime`}
                             name="returnTime"
                             type="time"
                             value={values.returnTime}
@@ -140,9 +171,13 @@ function TaxiForm() {
             )}
 
             <div className="grid gap-4 sm:grid-cols-2">
-                <FormField label="Passengers" htmlFor="passengers" error={errors.passengers}>
+                <FormField
+                    label={t('booking.common.passengers')}
+                    htmlFor={`${idPrefix}-passengers`}
+                    error={translateError(t, errors.passengers)}
+                >
                     <input
-                        id="passengers"
+                        id={`${idPrefix}-passengers`}
                         name="passengers"
                         type="number"
                         min={1}
@@ -152,9 +187,13 @@ function TaxiForm() {
                         className={inputClass}
                     />
                 </FormField>
-                <FormField label="Luggage (bags)" htmlFor="luggage" error={errors.luggage}>
+                <FormField
+                    label={t('booking.common.luggage')}
+                    htmlFor={`${idPrefix}-luggage`}
+                    error={translateError(t, errors.luggage)}
+                >
                     <input
-                        id="luggage"
+                        id={`${idPrefix}-luggage`}
                         name="luggage"
                         type="number"
                         min={0}
@@ -167,23 +206,23 @@ function TaxiForm() {
             </div>
 
             <CheckboxField
-                id="childSeat"
+                id={`${idPrefix}-childSeat`}
                 name="childSeat"
-                label="I need a child seat"
+                label={t('booking.common.childSeat')}
                 checked={values.childSeat}
                 onChange={handleChange}
             />
 
-            <FormField label="Notes (optional)" htmlFor="notes">
+            <FormField label={t('booking.common.notesOptional')} htmlFor={`${idPrefix}-notes`}>
                 <textarea
-                    id="notes"
+                    id={`${idPrefix}-notes`}
                     name="notes"
                     rows={3}
                     maxLength={300}
                     value={values.notes}
                     onChange={handleChange}
                     className={inputClass}
-                    placeholder="Flight number, special requests..."
+                    placeholder={t('booking.taxi.notesPlaceholder')}
                 />
             </FormField>
 
@@ -192,7 +231,7 @@ function TaxiForm() {
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 font-semibold text-navy transition-colors hover:bg-gold-light"
             >
                 <FaWhatsapp className="text-lg" />
-                Send Taxi Request on WhatsApp
+                {t('booking.taxi.submit')}
             </button>
         </form>
     )
