@@ -159,7 +159,7 @@
     },
     "about": {
         "photoAlt": "Dhana Tours driver and vehicle",
-        "googleReviews": "Google Reviews",
+        "guestReviews": "Guest experiences",
         "licensed": "Licensed & Insured",
         "title": "Meet Your Dedicated Driver-Guide",
         "paragraph": "We are a family-owned Sri Lankan tour operator based in Weligama, Sri Lanka, specializing in personalized private tours and transfers. My name is Dhananjaya (Dhana) and I am a licensed driver with over 10 years of experience helping travelers from around the world explore the island safely and comfortably.",
@@ -206,8 +206,6 @@
         "languages": {
             "Russian": "Russian"
         },
-        "seeAll": "See all reviews on Google",
-        "write": "Write a review",
         "emptyText": "Guest reviews will appear here soon. Traveled with us? We would love to hear about your trip.",
         "share": "Share your experience"
     },
