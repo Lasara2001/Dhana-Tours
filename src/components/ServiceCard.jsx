@@ -1,10 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { FaCheckCircle, FaArrowRight } from 'react-icons/fa'
-import { whatsappLink } from '../config/site'
 
-function ServiceCard({ service }) {
+function ServiceCard({ service, onBook }) {
     const { t } = useTranslation()
-    const { id, icon: Icon, image, message } = service
+    const { id, icon: Icon, image, bookingType } = service
 
     const title = t(`services.items.${id}.title`)
     const description = t(`services.items.${id}.description`)
@@ -48,9 +47,8 @@ function ServiceCard({ service }) {
 
                 {/* mt-auto pushes the button to the bottom so all cards line up */}
                 <a
-                    href={whatsappLink(message)}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="#reservations"
+                    onClick={() => onBook(bookingType)}
                     className="mt-auto flex items-center justify-between gap-3 rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-light"
                 >
                     {buttonLabel}

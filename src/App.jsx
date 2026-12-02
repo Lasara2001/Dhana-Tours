@@ -40,7 +40,7 @@ function App() {
       <Navbar />
       <main>
         <Hero onBook={setReservationType} />
-        <Services />
+        <Services onBook={setReservationType} />
         <Packages />
         <Reservations type={reservationType} onTypeChange={setReservationType} />
         <About />
