@@ -37,7 +37,7 @@ function Navbar() {
                     <img
                         src="/images/logo.jpg"
                         alt="Dhana Tours logo"
-                        className="h-12 w-12 rounded-full object-cover ring-2 ring-gold/60 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105 md:h-14 md:w-14"
+                        className="h-12 w-12 rounded-full object-cover transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105 md:h-14 md:w-14"
                     />
                     <span className="hidden font-heading text-xl font-semibold tracking-wide text-gold min-[400px]:inline md:text-2xl">
                         DHANA TOURS

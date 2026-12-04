@@ -1,16 +1,16 @@
 // Shared input style, so every field looks the same
 export const inputClass =
-    'w-full rounded-lg border border-white/15 bg-navy px-3 py-2.5 text-sm text-white placeholder-white/40 [color-scheme:dark] focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold'
+    'w-full rounded-lg border border-navy/15 bg-white px-3 py-2.5 text-sm text-navy placeholder-navy/40 [color-scheme:light] focus:border-gold-dark focus:outline-none focus:ring-1 focus:ring-gold-dark'
 
 // A label + input + error message block
 function FormField({ label, htmlFor, error, children }) {
     return (
         <div>
-            <label htmlFor={htmlFor} className="mb-1.5 block text-xs font-medium text-white/80">
+            <label htmlFor={htmlFor} className="mb-1.5 block text-xs font-medium text-navy/80">
                 {label}
             </label>
             {children}
-            {error && <p className="mt-1 text-xs text-red-400">{error}</p>}
+            {error && <p className="mt-1 text-xs text-red-700">{error}</p>}
         </div>
     )
 }
@@ -19,7 +19,7 @@ export function CheckboxField({ id, name, label, checked, onChange }) {
     return (
         <label
             htmlFor={id}
-            className="flex cursor-pointer items-center gap-3 text-sm text-white/90"
+            className="flex cursor-pointer items-center gap-3 text-sm text-navy/90"
         >
             <input
                 id={id}

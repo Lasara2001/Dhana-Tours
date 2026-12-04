@@ -90,7 +90,7 @@ function Footer() {
                         <img
                             src="/images/logo.jpg"
                             alt={`${SITE.name} logo`}
-                            className="reveal-photo h-12 w-12 rounded-full object-cover ring-2 ring-gold/40 shadow-lg transition duration-300 group-hover:rotate-6 group-hover:ring-gold"
+                            className="reveal-photo h-12 w-12 rounded-full object-cover shadow-lg transition duration-300 group-hover:rotate-6"
                         />
                         <span className="font-heading text-xl font-semibold tracking-wide text-gold transition-colors group-hover:text-gold-light">
                             {SITE.name.toUpperCase()}
