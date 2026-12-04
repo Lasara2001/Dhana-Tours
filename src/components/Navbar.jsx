@@ -82,7 +82,7 @@ function Navbar() {
                         </span>
                     </a>
 
-                    <ul className="hidden shrink-0 items-center gap-3 xl:flex 2xl:gap-5">
+                    <ul className="hidden shrink-0 items-center gap-7 xl:flex 2xl:gap-10">
                         {links.map((link) => (
                             <li key={link.href}>
                                 <a
