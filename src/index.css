@@ -104,15 +104,23 @@ body {
   transition-delay: 320ms;
 }
 
-.hero-scenic::before {
+.hero-background {
   position: absolute;
-  z-index: -1;
   inset: 0;
-  background-image: inherit;
-  background-position: inherit;
-  background-size: cover;
-  content: '';
-  animation: scenic-drift 26s ease-in-out infinite alternate;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.hero-background-current {
+  animation:
+    hero-slide-enter 1.2s ease both,
+    hero-ken-burns 6s linear both;
+}
+
+.hero-background-previous {
+  animation: hero-slide-exit 1.2s ease both;
 }
 
 .hero-copy > * {
@@ -170,12 +178,30 @@ body {
   animation: float-gentle 5s ease-in-out infinite;
 }
 
-@keyframes scenic-drift {
+@keyframes hero-slide-enter {
   from {
-    transform: scale(1.02);
+    opacity: 0;
   }
   to {
-    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-slide-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
   }
 }
 
