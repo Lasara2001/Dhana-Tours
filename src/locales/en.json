@@ -206,9 +206,9 @@
         },
         "whyTitle": "Why Travelers Choose Us",
         "features": {
-            "driver": {
-                "title": "Experienced & Licensed Driver",
-                "text": "Years of professional experience driving across Sri Lanka, fully certified for tourism."
+            "licensing": {
+                "title": "Government Licensed & Insured",
+                "text": "Fully certified by the Sri Lanka Tourism Development Authority (SLTDA) with comprehensive commercial passenger liability insurance."
             },
             "itineraries": {
                 "title": "Customized Itineraries",

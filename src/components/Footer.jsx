@@ -143,10 +143,10 @@ function Footer() {
 
                 {/* Contact */}
                 <div className="min-w-0 reveal-stagger" data-reveal>
-                    <h3 className="font-heading text-lg font-bold text-white">
+                    <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-gold">
+                        <span className="h-1.5 w-1.5 rounded-full bg-gold" />
                         {t('footer.contactInfo')}
                     </h3>
-                    <span className="mt-2 block h-1 w-12 rounded-full bg-gold" />
                     <ul className="reveal-stagger mt-5 space-y-4">
                         {contactItems.map(({ icon: Icon, label, value, href, external }) => (
                             <li key={label} className="flex items-start gap-4">

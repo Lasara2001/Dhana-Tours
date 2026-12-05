@@ -51,7 +51,7 @@ export const HERO_SLIDES = [
         tagline: 'hero.destinations.mirissa.tagline',
         image: '/images/hero/05-mirissa.jpg',
         // Desktop: center the complete coastline photo.
-        objectPosition: '50% 80%',
+        objectPosition: '30% 80%',
         // Mobile: center the complete portrait photo vertically.
         objectPositionMobile: '50% 50%',
     },

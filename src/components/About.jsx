@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import {
-    FaUserCheck,
     FaRoute,
     FaShieldAlt,
     FaHeadset,
@@ -11,9 +10,9 @@ import {
 } from 'react-icons/fa'
 import { SITE } from '../config/site'
 
-// "key" points to about.features.driver, about.features.itineraries ... in the locale files
+// "key" points to the matching about.features entry in both locale files
 const features = [
-    { icon: FaUserCheck, key: 'driver' },
+    { icon: FaIdCard, key: 'licensing' },
     { icon: FaRoute, key: 'itineraries' },
     { icon: FaShieldAlt, key: 'vehicles' },
     { icon: FaHeadset, key: 'support' },
@@ -59,7 +58,7 @@ function About() {
     const { t } = useTranslation()
 
     return (
-        <section id="about" className="bg-cream py-16 md:py-24">
+        <section id="about" className="bg-orange-50 py-16 md:py-24">
             <div className="mx-auto max-w-7xl px-4 md:px-8">
                 {/* Photo + intro (items-start keeps both tops level) */}
                 <div className="grid gap-10 lg:grid-cols-[2fr_3fr] lg:items-start lg:gap-16">
@@ -138,7 +137,7 @@ function About() {
                             style={{ transitionDelay: `${index * 70}ms` }}
                             className="group card-lift reveal-stagger relative overflow-hidden rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 hover:shadow-xl"
                         >
-                            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-xl text-gold transition duration-300 group-hover:bg-gold group-hover:text-navy">
+                            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-xl text-amber-600 transition duration-300 group-hover:bg-gold group-hover:text-navy">
                                 <Icon />
                             </span>
                             <h4 className="mt-4 font-semibold text-navy">
