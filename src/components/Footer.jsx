@@ -196,7 +196,10 @@ function Footer() {
                 </div>
             </div>
 
-            <div className="relative border-t border-white/10 bg-black/10 px-4 py-5 text-center text-xs text-white/55">
+            <div
+                className="relative border-t border-white/10 bg-black/10 px-4 py-5 text-center text-xs text-white/55"
+                data-reveal
+            >
                 {t('footer.copyright', { year: new Date().getFullYear(), name: SITE.name })}
             </div>
         </footer>

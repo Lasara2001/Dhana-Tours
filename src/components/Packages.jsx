@@ -28,7 +28,9 @@ function Packages() {
                     ))}
                 </div>
 
-                <p className="mt-10 text-center text-sm text-white/70">{t('packages.footerNote')}</p>
+                <p className="mt-10 text-center text-sm text-white/70" data-reveal>
+                    {t('packages.footerNote')}
+                </p>
             </div>
         </section>
     )

@@ -33,7 +33,7 @@ function TourForm({ idPrefix = 'tour' }) {
     }
 
     return (
-        <form onSubmit={handleSubmit} noValidate className="space-y-4">
+        <form onSubmit={handleSubmit} noValidate className="reveal-stagger space-y-4">
             <FormField
                 label={t('booking.common.name')}
                 htmlFor={`${idPrefix}-name`}

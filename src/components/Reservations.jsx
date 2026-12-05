@@ -25,7 +25,7 @@ function Reservations({ type, onTypeChange }) {
                 </div>
 
                 <div
-                    className="mt-7 rounded-2xl border border-navy/10 bg-white p-4 shadow-xl sm:p-6 md:p-8"
+                    className="reveal-stagger mt-7 rounded-2xl border border-navy/10 bg-white p-4 shadow-xl sm:p-6 md:p-8"
                     data-reveal
                 >
                     <div className="grid grid-cols-2 gap-2 rounded-xl bg-cream p-1">

@@ -36,7 +36,7 @@ function ServiceCard({ service, onBook }) {
                 <h3 className="text-lg font-bold text-navy">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-gray-600">{description}</p>
 
-                <ul className="mb-6 mt-4 space-y-2 border-t border-gray-100 pt-4">
+                <ul className="reveal-stagger mb-6 mt-4 space-y-2 border-t border-gray-100 pt-4">
                     {features.map((feature) => (
                         <li key={feature} className="flex items-start gap-2 text-sm text-gray-700">
                             <FaCheckCircle className="mt-0.5 shrink-0 text-gold-dark" />

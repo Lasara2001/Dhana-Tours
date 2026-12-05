@@ -28,7 +28,7 @@ function ReviewCard({ review }) {
     const isLong = text.length > LONG_TEXT
 
     return (
-        <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-navy/5 bg-cream p-6 text-navy shadow-lg transition duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-2xl">
+        <article className="group reveal-stagger relative flex h-full flex-col overflow-hidden rounded-3xl border border-navy/5 bg-cream p-6 text-navy shadow-lg transition duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-2xl">
             <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold-dark via-gold to-gold-light" />
 
             <div className="flex items-center justify-between gap-4 border-b border-navy/10 pb-4">
@@ -40,7 +40,7 @@ function ReviewCard({ review }) {
                 </span>
             </div>
 
-            <div className="flex-1 pt-5">
+            <div className="reveal-stagger flex-1 pt-5">
                 <FaQuoteLeft className="text-lg text-gold-dark/50" />
                 <p
                     className={`mt-3 whitespace-pre-line text-sm leading-relaxed text-navy/80 ${
@@ -151,7 +151,10 @@ function Reviews() {
                         ))}
                     </div>
                 ) : (
-                    <div className="mx-auto mt-12 max-w-2xl rounded-2xl border border-white/10 bg-navy-light p-8 text-center">
+                    <div
+                        className="mx-auto mt-12 max-w-2xl rounded-2xl border border-white/10 bg-navy-light p-8 text-center"
+                        data-reveal
+                    >
                         <p className="text-white/85">{t('reviews.emptyText')}</p>
                         <a
                             href={shareLink}

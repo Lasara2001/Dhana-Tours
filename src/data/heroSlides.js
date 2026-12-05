@@ -35,7 +35,7 @@ export const HERO_SLIDES = [
     },
     {
         id: 'nuwaraeliya',
-        title: 'hero.destinations.nuwaraeliya.title',
+        title: 'Nuwara Eliya',
         location: 'hero.destinations.nuwaraeliya.location',
         tagline: 'hero.destinations.nuwaraeliya.tagline',
         image: '/images/hero/04-nuwaraeliya.jpg',

@@ -39,7 +39,7 @@ function PackageCard({ pkg }) {
                 <h3 className="font-heading text-xl font-semibold text-gold">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/80">{description}</p>
 
-                <ul className="mt-4 flex flex-wrap gap-2">
+                <ul className="reveal-stagger mt-4 flex flex-wrap gap-2">
                     {highlights.map((item) => (
                         <li
                             key={item}

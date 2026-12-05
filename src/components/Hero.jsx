@@ -20,7 +20,6 @@ const features = [
     { icon: FaLeaf, key: 'packages' },
     { icon: FaHeadset, key: 'insured' },
 ]
-
 function HeroBackgroundImage({ image, slide, animationClass, fetchPriority, onLoad, onError }) {
     const positionStyle = {
         '--hero-object-position-desktop': slide.objectPosition ?? '50% 45%',
@@ -68,7 +67,7 @@ function HeroBackgroundImage({ image, slide, animationClass, fetchPriority, onLo
 function MobileSlidePicker({ t, currentIndex, onSelect, isPaused, onTogglePause }) {
     return (
         <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 lg:hidden">
-            <span className="text-sm font-medium text-white/90">
+            <span key={HERO_SLIDES[currentIndex].id} className="hero-slide-copy hero-slide-copy-title text-sm font-medium text-white/90">
                 {t(HERO_SLIDES[currentIndex].title)}
             </span>
             <div className="flex items-center gap-1.5" role="group" aria-label={t('hero.featuredDestination')}>
@@ -108,7 +107,10 @@ function DestinationCard({ t, currentIndex, isPaused, onSelect, onTogglePause })
                     <FaMapMarkerAlt aria-hidden="true" className="text-amber-400" />
                     {t('hero.featuredDestination')}
                 </p>
-                <span className="shrink-0 rounded-full border border-white/20 px-3 py-1 text-xs font-medium text-white/80">
+                <span
+                    key={slide.id}
+                    className="hero-slide-copy shrink-0 rounded-full border border-white/20 px-3 py-1 text-xs font-medium text-white/80"
+                >
                     {t('hero.slideCounter', {
                         current: String(currentIndex + 1).padStart(2, '0'),
                         total: String(HERO_SLIDES.length).padStart(2, '0'),
@@ -116,13 +118,22 @@ function DestinationCard({ t, currentIndex, isPaused, onSelect, onTogglePause })
                 </span>
             </div>
 
-            <p className="mt-6 text-xs font-medium uppercase tracking-[0.14em] text-amber-200/80">
+            <p
+                key={`${slide.id}-location`}
+                className="hero-slide-copy mt-6 text-xs font-medium uppercase tracking-[0.14em] text-amber-200/80"
+            >
                 {t(slide.location)}
             </p>
-            <h2 className="mt-3 font-heading text-3xl font-semibold leading-tight text-white xl:text-4xl">
+            <h2
+                key={`${slide.id}-title`}
+                className="hero-slide-copy hero-slide-copy-title mt-3 font-heading text-3xl font-semibold leading-tight text-white xl:text-4xl"
+            >
                 {t(slide.title)}
             </h2>
-            <p className="mt-4 line-clamp-1 text-sm leading-relaxed text-white/80">
+            <p
+                key={`${slide.id}-tagline`}
+                className="hero-slide-copy hero-slide-copy-detail mt-4 line-clamp-1 text-sm leading-relaxed text-white/80"
+            >
                 {t(slide.tagline)}
             </p>
 
