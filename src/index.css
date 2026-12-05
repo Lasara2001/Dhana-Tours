@@ -110,7 +110,33 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 45%;
+  object-position: var(--hero-object-position-desktop, center 45%);
+}
+
+.hero-background-contain {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-background-blur {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: var(--hero-blur-image);
+  background-position: center;
+  background-size: cover;
+  filter: blur(24px);
+  opacity: 0.6;
+}
+
+.hero-background-contained {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: var(--hero-object-position-desktop, center 45%);
 }
 
 .hero-background-current {
@@ -119,8 +145,19 @@ body {
     hero-ken-burns 6s linear both;
 }
 
+.hero-background-contain.hero-background-current {
+  animation: hero-slide-enter 1.2s ease both;
+}
+
 .hero-background-previous {
   animation: hero-slide-exit 1.2s ease both;
+}
+
+@media (max-width: 767px) {
+  .hero-background,
+  .hero-background-contained {
+    object-position: var(--hero-object-position-mobile, center 45%);
+  }
 }
 
 .hero-copy > * {
@@ -201,7 +238,7 @@ body {
     transform: scale(1);
   }
   to {
-    transform: scale(1.05);
+    transform: scale(1.03);
   }
 }
 

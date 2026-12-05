@@ -21,6 +21,50 @@ const features = [
     { icon: FaHeadset, key: 'insured' },
 ]
 
+function HeroBackgroundImage({ image, slide, animationClass, fetchPriority, onLoad, onError }) {
+    const positionStyle = {
+        '--hero-object-position-desktop': slide.objectPosition ?? '50% 45%',
+        '--hero-object-position-mobile': slide.objectPositionMobile ?? slide.objectPosition ?? '50% 45%',
+    }
+
+    if (slide.fit === 'contain-blur') {
+        return (
+            <div
+                className={`hero-background hero-background-contain ${animationClass}`}
+                style={{
+                    ...positionStyle,
+                    '--hero-blur-image': `url("${image}")`,
+                }}
+                aria-hidden="true"
+            >
+                <div className="hero-background-blur" />
+                <img
+                    src={image}
+                    alt=""
+                    fetchPriority={fetchPriority}
+                    loading="eager"
+                    onLoad={onLoad}
+                    onError={onError}
+                    className="hero-background-contained"
+                />
+            </div>
+        )
+    }
+
+    return (
+        <img
+            src={image}
+            alt=""
+            fetchPriority={fetchPriority}
+            loading="eager"
+            onLoad={onLoad}
+            onError={onError}
+            style={positionStyle}
+            className={`hero-background ${animationClass}`}
+        />
+    )
+}
+
 function MobileSlidePicker({ t, currentIndex, onSelect, isPaused, onTogglePause }) {
     return (
         <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 lg:hidden">
@@ -100,7 +144,12 @@ function DestinationCard({ t, currentIndex, isPaused, onSelect, onTogglePause })
                             src={destination.image}
                             alt={t(destination.title)}
                             loading="lazy"
-                            className="h-full w-full object-cover"
+                            style={{ objectPosition: destination.objectPosition ?? '50% 50%' }}
+                            className={`h-full w-full ${
+                                destination.fit === 'contain-blur'
+                                    ? 'bg-[#0A192F] object-contain'
+                                    : 'object-cover'
+                            }`}
                         />
                     </button>
                 ))}
@@ -283,23 +332,22 @@ function Hero({ onBook }) {
         >
             <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
                 {previousSlide && (
-                    <img
+                    <HeroBackgroundImage
                         key={`previous-${previousSlide.index}`}
-                        src={previousSlide.image}
-                        alt=""
-                        className="hero-background hero-background-previous"
+                        image={previousSlide.image}
+                        slide={HERO_SLIDES[previousSlide.index]}
+                        animationClass="hero-background-previous"
                     />
                 )}
                 {imageVisible && (
-                    <img
+                    <HeroBackgroundImage
                         key={`current-${currentIndex}-${currentImage}`}
-                        src={currentImage}
-                        alt=""
+                        image={currentImage}
+                        slide={slide}
+                        animationClass={reducedMotion ? 'hero-background-static' : 'hero-background-current'}
                         fetchPriority={currentIndex === 0 ? 'high' : 'auto'}
-                        loading="eager"
                         onLoad={handleCurrentImageLoad}
                         onError={handleCurrentImageError}
-                        className={`hero-background ${reducedMotion ? 'hero-background-static' : 'hero-background-current'}`}
                     />
                 )}
                 <div className="absolute inset-0 bg-linear-to-r from-[#071120]/85 via-[#071120]/55 to-[#071120]/20" />
