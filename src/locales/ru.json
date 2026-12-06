@@ -237,6 +237,7 @@
     "reviews": {
         "tag": "Отзывы",
         "title": "Что говорят наши гости",
+        "ratingLabel": "Оценка",
         "googleReviews": "Отзывы Google",
         "starsLabel": "{{rating}} из 5 звёзд",
         "readMore": "Читать далее",

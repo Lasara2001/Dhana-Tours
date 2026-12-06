@@ -235,6 +235,7 @@
     "reviews": {
         "tag": "Reviews",
         "title": "What Our Guests Say",
+        "ratingLabel": "Rating",
         "googleReviews": "Google Reviews",
         "starsLabel": "{{rating}} out of 5 stars",
         "readMore": "Read more",
