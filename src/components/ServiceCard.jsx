@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { FaCheckCircle, FaArrowRight } from 'react-icons/fa'
 
-function ServiceCard({ service, onBook }) {
+function ServiceCard({ service, onBook, reservationHref = '#reservations' }) {
     const { t } = useTranslation()
     const { id, icon: Icon, image, bookingType } = service
 
@@ -47,8 +47,8 @@ function ServiceCard({ service, onBook }) {
 
                 {/* mt-auto pushes the button to the bottom so all cards line up */}
                 <a
-                    href="#reservations"
-                    onClick={() => onBook(bookingType)}
+                    href={reservationHref}
+                    onClick={(event) => onBook(bookingType, event)}
                     className="mt-auto flex items-center justify-between gap-3 rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-light"
                 >
                     {buttonLabel}

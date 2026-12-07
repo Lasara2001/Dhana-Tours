@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import ServiceCard from './ServiceCard'
 import { services } from '../data/services'
 
-function Services({ onBook }) {
+function Services({ onBook, standalone = false }) {
     const { t } = useTranslation()
 
     return (
@@ -23,7 +23,11 @@ function Services({ onBook }) {
                 <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
                     {services.map((service, index) => (
                         <div key={service.id} data-reveal style={{ transitionDelay: `${index * 80}ms` }}>
-                            <ServiceCard service={service} onBook={onBook} />
+                            <ServiceCard
+                                service={service}
+                                onBook={onBook}
+                                reservationHref={standalone ? '/#reservations' : '#reservations'}
+                            />
                         </div>
                     ))}
                 </div>

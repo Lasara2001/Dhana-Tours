@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router-dom'
 import {
     FaFacebookF,
     FaInstagram,
@@ -48,6 +49,7 @@ function formatSocialUrl(key, url) {
 
 function Footer() {
     const { t } = useTranslation()
+    const isServicesPage = useLocation().pathname === '/services'
 
     // Only show social icons that have a link
     const socials = Object.entries(SITE.socials).filter(([, url]) => url)
@@ -86,7 +88,7 @@ function Footer() {
             <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 px-4 py-10 sm:grid-cols-2 md:px-8 xl:grid-cols-4 xl:gap-7">
                 {/* Brand */}
                 <div className="min-w-0 reveal-stagger" data-reveal>
-                    <a href="#home" className="group inline-flex items-center gap-3">
+                    <a href={isServicesPage ? '/#home' : '#home'} className="group inline-flex items-center gap-3">
                         <img
                             src="/images/logo.jpg"
                             alt={`${SITE.name} logo`}
@@ -130,7 +132,11 @@ function Footer() {
                         {quickLinks.map((link) => (
                             <li key={link.href}>
                                 <a
-                                    href={link.href}
+                                    href={link.key === 'services'
+                                        ? '/services'
+                                        : isServicesPage
+                                            ? `/${link.href}`
+                                            : link.href}
                                     className="group inline-flex items-center gap-2 transition-colors hover:text-gold"
                                 >
                                     <FaArrowRight className="text-[10px] text-gold/0 transition-all group-hover:translate-x-1 group-hover:text-gold" />
