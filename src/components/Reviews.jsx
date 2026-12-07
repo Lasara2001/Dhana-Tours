@@ -10,9 +10,13 @@ function Stars({ rating }) {
     const { t } = useTranslation()
 
     return (
-        <div className="flex gap-1 text-[#E99A23]" aria-label={t('reviews.starsLabel', { rating })}>
+        <div className="review-stars flex gap-1 text-[#E99A23]" aria-label={t('reviews.starsLabel', { rating })}>
             {[1, 2, 3, 4, 5].map((star) => (
-                <FaStar key={star} className={star <= rating ? '' : 'text-[#DCE5DD]'} />
+                <FaStar
+                    key={star}
+                    className={`review-star ${star <= rating ? '' : 'text-[#DCE5DD]'}`}
+                    style={{ '--review-star-delay': `${star * 55}ms` }}
+                />
             ))}
         </div>
     )
@@ -28,7 +32,7 @@ function ReviewCard({ review }) {
     const isLong = text.length > LONG_TEXT
 
     return (
-        <article className="group reveal-stagger relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#DCE7DE] bg-white p-6 text-[#173B30] shadow-[0_8px_24px_rgba(23,59,48,0.06)] transition duration-300 hover:-translate-y-1 hover:border-[#B9CDBD] hover:shadow-[0_16px_34px_rgba(23,59,48,0.11)]">
+        <article className="review-card group reveal-stagger relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#DCE7DE] bg-white p-6 text-[#173B30] shadow-[0_8px_24px_rgba(23,59,48,0.06)]">
 
             <div className="flex items-center justify-between gap-4 border-b border-[#E8EEE9] pb-4">
                 <div>
@@ -121,7 +125,7 @@ function Reviews() {
 
                     {reviews.length > 0 && (
                         <div
-                            className="mx-auto flex items-center gap-4 rounded-full border border-[#DCE7DE] bg-white px-5 py-3 shadow-sm lg:mx-0"
+                            className="review-rating-card reveal-stagger mx-auto flex items-center gap-4 rounded-full border border-[#DCE7DE] bg-white px-5 py-3 shadow-sm lg:mx-0"
                             data-reveal
                         >
                             <span className="font-heading text-3xl font-bold text-[#173B30]">

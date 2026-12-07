@@ -299,7 +299,7 @@ function Hero({ onBook }) {
 
         const interval = window.setInterval(() => {
             if (nextIndex !== null) showSlide(nextIndex)
-        }, 5500)
+        }, 3000)
 
         return () => window.clearInterval(interval)
     }, [isFocused, isHovered, isPaused, nextIndex, reducedMotion, showSlide])

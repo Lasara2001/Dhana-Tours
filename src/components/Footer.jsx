@@ -38,7 +38,7 @@ function formatSocialUrl(key, url) {
         return `https://t.me/${url.replace(/^@/, '')}`
     }
     if (lower === 'facebook') {
-        return `https://facebook.com/${url.replace(/^\//, '')}`
+        return `https://web.facebook.com/profile.php?id=100090230626975, '')}`
     }
     if (lower === 'instagram') {
         return `https://instagram.com/${url.replace(/^@/, '')}`

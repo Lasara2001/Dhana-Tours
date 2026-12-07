@@ -104,6 +104,63 @@ body {
   transition-delay: 320ms;
 }
 
+.review-card {
+  transition:
+    transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 350ms ease,
+    border-color 350ms ease;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+  border-color: #b9cdbd;
+  box-shadow: 0 16px 34px rgb(23 59 48 / 11%);
+}
+
+.review-rating-card {
+  transition:
+    transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 300ms ease,
+    border-color 300ms ease;
+}
+
+.motion-ready .review-rating-card.is-visible {
+  animation: review-rating-pop 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.review-rating-card:hover {
+  transform: translateY(-3px) scale(1.02);
+  border-color: #b9cdbd;
+  box-shadow: 0 12px 26px rgb(23 59 48 / 12%);
+}
+
+.motion-ready [data-reveal].is-visible .review-star {
+  animation: review-star-pop 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--review-star-delay, 0ms);
+}
+
+@keyframes review-rating-pop {
+  from {
+    opacity: 0.7;
+    transform: translateY(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes review-star-pop {
+  from {
+    opacity: 0.35;
+    transform: translateY(4px) scale(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .hero-background {
   position: absolute;
   inset: 0;
@@ -142,7 +199,7 @@ body {
 .hero-background-current {
   animation:
     hero-slide-enter 1.2s ease both,
-    hero-ken-burns 6s linear both;
+    hero-ken-burns 3s linear both;
 }
 
 .hero-background-contain.hero-background-current {
@@ -213,6 +270,56 @@ body {
 
 .card-lift:hover {
   transform: translateY(-7px);
+}
+
+.stat-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgb(183 121 31 / 14%);
+  box-shadow: 0 4px 12px rgb(0 20 38 / 4%);
+  transition:
+    border-color 350ms ease,
+    box-shadow 350ms ease;
+}
+
+.stat-card::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgb(255 255 255 / 55%) 48%, transparent 76%);
+  content: "";
+  opacity: 0;
+  transform: translateX(-120%);
+  transition:
+    opacity 200ms ease,
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.stat-card:hover {
+  border-color: rgb(183 121 31 / 45%);
+  box-shadow: 0 12px 24px rgb(0 20 38 / 10%);
+}
+
+.motion-ready [data-reveal].is-visible .reveal-stagger > .stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-card:hover::after {
+  opacity: 1;
+  transform: translateX(120%);
+}
+
+.stat-card-value {
+  display: inline-block;
+  transition:
+    color 300ms ease,
+    transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.stat-card:hover .stat-card-value {
+  color: var(--color-gold-dark);
+  transform: scale(1.06);
 }
 
 .image-zoom {
@@ -308,6 +415,34 @@ body {
   }
 
   .hero-slide-copy {
+    animation: none;
+  }
+
+  .stat-card::after {
+    transition: none;
+  }
+
+  .stat-card-value {
+    transition: none;
+  }
+
+  .stat-card:hover .stat-card-value {
+    transform: none;
+  }
+
+  .review-card:hover {
+    transform: none;
+  }
+
+  .review-rating-card:hover {
+    transform: none;
+  }
+
+  .motion-ready .review-rating-card.is-visible {
+    animation: none;
+  }
+
+  .motion-ready [data-reveal].is-visible .review-star {
     animation: none;
   }
 

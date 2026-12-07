@@ -212,19 +212,19 @@
             },
             "itineraries": {
                 "title": "Customized Itineraries",
-                "text": "Every trip is tailored to your pace, preferences and budget. No rush, no stress."
+                "text": "Every trip is tailored to your pace, preferences and budget. Stop anytime for refreshing king coconuts, spontaneous photos or local fruit stands along the way.."
             },
             "vehicles": {
-                "title": "Safe & Insured Vehicles",
-                "text": "Air-conditioned, modern cars and vans regularly inspected for your safety and comfort."
+                "title": "Insured Vehicles & Comfort Guaranteed",
+                "text": "Air-conditioned, modern cars and vans regularly inspected for your safety and comfort. Chilled spring water, USB device charging ports and spotless climate control."
             },
             "support": {
                 "title": "24/7 WhatsApp Support",
                 "text": "We stay in touch before and throughout your journey to answer questions and help."
             },
-            "gems": {
-                "title": "Local Hidden Gems",
-                "text": "Beyond the tourist spots - discover local food, quiet beaches and authentic culture."
+            "noTraps": {
+                "title": "Zero Tourist Traps",
+                "text": "We avoid commissioned tourist stops and recommend family-run eateries, ethical wildlife reserves, and authentic local crafts."
             },
             "direct": {
                 "title": "Direct Driver Booking",

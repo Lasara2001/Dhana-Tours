@@ -1,9 +1,10 @@
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
     FaRoute,
     FaShieldAlt,
     FaHeadset,
-    FaMapSigns,
+    FaEyeSlash,
     FaWhatsapp,
     FaIdCard,
     FaStar,
@@ -16,15 +17,94 @@ const features = [
     { icon: FaRoute, key: 'itineraries' },
     { icon: FaShieldAlt, key: 'vehicles' },
     { icon: FaHeadset, key: 'support' },
-    { icon: FaMapSigns, key: 'gems' },
+    { icon: FaEyeSlash, key: 'noTraps' },
     { icon: FaWhatsapp, key: 'direct' },
 ]
 
 // The numbers stay here (they don't change with language). Edit the values here.
 const stats = [
-    { key: 'safety', value: '100%' },
-    { key: 'experience', value: '5+' },
+    { key: 'safety', value: 100, suffix: '%' },
+    { key: 'experience', value: 5, suffix: '+' },
 ]
+
+function AnimatedStat({ value, suffix }) {
+    const numberRef = useRef(null)
+    const hasAnimated = useRef(false)
+    const [reducedMotion, setReducedMotion] = useState(
+        () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    )
+    const [displayValue, setDisplayValue] = useState(() => (
+        reducedMotion || !('IntersectionObserver' in window) ? value : 0
+    ))
+
+    useEffect(() => {
+        const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+        const updateMotionPreference = (event) => {
+            setReducedMotion(event.matches)
+            if (event.matches) {
+                hasAnimated.current = true
+                setDisplayValue(value)
+            }
+        }
+
+        mediaQuery.addEventListener('change', updateMotionPreference)
+        return () => mediaQuery.removeEventListener('change', updateMotionPreference)
+    }, [value])
+
+    useEffect(() => {
+        if (reducedMotion) {
+            hasAnimated.current = true
+            return undefined
+        }
+
+        if (hasAnimated.current) return undefined
+
+        if (!('IntersectionObserver' in window) || !numberRef.current) {
+            hasAnimated.current = true
+            return undefined
+        }
+
+        let frameId
+        let startTime
+        const observer = new IntersectionObserver((entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return
+
+            observer.disconnect()
+            hasAnimated.current = true
+
+            const countUp = (time) => {
+                if (startTime === undefined) startTime = time
+                const progress = Math.min((time - startTime) / 1200, 1)
+                const easedProgress = 1 - (1 - progress) ** 3
+
+                setDisplayValue(Math.round(value * easedProgress))
+
+                if (progress < 1) {
+                    frameId = window.requestAnimationFrame(countUp)
+                }
+            }
+
+            frameId = window.requestAnimationFrame(countUp)
+        }, { threshold: 0.5 })
+
+        observer.observe(numberRef.current)
+
+        return () => {
+            observer.disconnect()
+            if (frameId !== undefined) window.cancelAnimationFrame(frameId)
+        }
+    }, [reducedMotion, value])
+
+    return (
+        <p
+            ref={numberRef}
+            className="stat-card-value font-heading text-2xl font-bold text-navy"
+            aria-label={`${value}${suffix}`}
+        >
+            {displayValue}{suffix}
+        </p>
+    )
+}
 
 // One style for both badges on the photo: white card + gold icon tile.
 // "position" says where it sits. "small" makes it more compact.
@@ -110,11 +190,13 @@ function About() {
 
                         {/* Stat blocks */}
                         <div className="reveal-stagger mt-8 grid max-w-lg grid-cols-2 gap-4">
-                            {stats.map(({ key, value }, index) => (
-                                <div key={key} className="card-lift rounded-xl bg-gold/15 px-5 py-4 hover:bg-gold/25" style={{ transitionDelay: `${index * 100}ms` }}>
-                                    <p className="font-heading text-2xl font-bold text-navy">
-                                        {value}
-                                    </p>
+                            {stats.map(({ key, value, suffix }, index) => (
+                                <div
+                                    key={key}
+                                    className="stat-card card-lift rounded-xl bg-gold/15 px-5 py-4 hover:bg-gold/25"
+                                    style={{ transitionDelay: `${index * 100}ms` }}
+                                >
+                                    <AnimatedStat value={value} suffix={suffix} />
                                     <p className="mt-1 text-xs text-gray-600">
                                         {t(`about.stats.${key}`)}
                                     </p>

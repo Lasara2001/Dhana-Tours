@@ -5,9 +5,9 @@ export const HERO_SLIDES = [
         title: 'hero.destinations.sigiriya.title',
         location: 'hero.destinations.sigiriya.location',
         tagline: 'hero.destinations.sigiriya.tagline',
-        image: '/images/hero/01-sigiriya.webp',
+        image: '/images/hero/01-sigiriya.jpg',
         // Desktop: center the complete rock and vehicle composition.
-        objectPosition: '50% 3%',
+        objectPosition: '50% 20%',
         // Mobile: keep the complete photo centered in the taller hero.
         objectPositionMobile: '50% 50%',
     },
