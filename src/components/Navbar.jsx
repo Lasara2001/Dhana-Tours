@@ -1,18 +1,17 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useLocation } from 'react-router-dom'
 import { FaBars, FaTimes, FaWhatsapp } from 'react-icons/fa'
 import { whatsappLink } from '../config/site'
 import LanguageSwitcher from './LanguageSwitcher'
 
 const links = [
-    { key: 'home', href: '#home' },
+    { key: 'home', href: '/#home' },
     { key: 'services', href: '/services' },
-    { key: 'packages', href: '#packages' },
-    { key: 'reservations', href: '#reservations' },
-    { key: 'about', href: '#about' },
-    { key: 'reviews', href: '#reviews' },
-    { key: 'contact', href: '#contact' },
+    { key: 'packages', href: '/packages' },
+    { key: 'reservations', href: '/reservations' },
+    { key: 'about', href: '/about' },
+    { key: 'reviews', href: '/reviews' },
+    { key: 'contact', href: '/#contact' },
 ]
 
 function FloatingWhatsApp({ href, label }) {
@@ -57,19 +56,12 @@ function FloatingWhatsApp({ href, label }) {
 
 function Navbar() {
     const { t } = useTranslation()
-    const location = useLocation()
-    const isServicesPage = location.pathname === '/services'
     const [menuOpen, setMenuOpen] = useState(false)
     const [active, setActive] = useState(() => (
-        window.location.pathname === '/services'
-            ? '/services'
-            : window.location.hash || '#home'
+        window.location.pathname === '/'
+            ? window.location.hash || '/#home'
+            : window.location.pathname
     ))
-
-    const getLinkHref = (link) => {
-        if (link.key === 'services') return link.href
-        return isServicesPage ? `/${link.href}` : link.href
-    }
 
     const handleLinkClick = (href) => {
         setActive(href)
@@ -83,7 +75,7 @@ function Navbar() {
         <>
             <header className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-[#0A192F]/90 shadow-lg shadow-black/10 backdrop-blur-xl">
                 <nav className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-2 px-4 md:h-20 md:px-8 xl:gap-4">
-                    <a href={isServicesPage ? '/#home' : '#home'} className="group flex shrink-0 items-center gap-2 whitespace-nowrap">
+                    <a href="/#home" className="group flex shrink-0 items-center gap-2 whitespace-nowrap">
                         <img
                             src="/images/logo.jpg"
                             alt={t('nav.logoAlt')}
@@ -96,22 +88,22 @@ function Navbar() {
 
                     <ul className="hidden shrink-0 items-center gap-7 xl:flex 2xl:gap-10">
                         {links.map((link) => {
-                            const href = getLinkHref(link)
+                            const href = link.href
 
                             return (
-                            <li key={link.href}>
-                                <a
-                                    href={href}
-                                    onClick={() => handleLinkClick(href)}
-                                    className={`whitespace-nowrap border-b-2 pb-1 text-sm transition-colors duration-300 hover:text-amber-300 ${
-                                    active === href || (isServicesPage && link.key === 'services')
-                                            ? 'border-amber-400 text-amber-300'
-                                            : 'border-transparent text-white'
-                                    }`}
-                                >
-                                    {t(`nav.${link.key}`)}
-                                </a>
-                            </li>
+                                <li key={link.href}>
+                                    <a
+                                        href={href}
+                                        onClick={() => handleLinkClick(href)}
+                                        className={`whitespace-nowrap border-b-2 pb-1 text-sm transition-colors duration-300 hover:text-amber-300 ${
+                                            active === href
+                                                ? 'border-amber-400 text-amber-300'
+                                                : 'border-transparent text-white'
+                                        }`}
+                                    >
+                                        {t(`nav.${link.key}`)}
+                                    </a>
+                                </li>
                             )
                         })}
                     </ul>
@@ -119,8 +111,8 @@ function Navbar() {
                     <div className="flex shrink-0 items-center gap-2 xl:mr-10 xl:gap-3">
                         <LanguageSwitcher />
                         <a
-                            href={isServicesPage ? '/#reservations' : '#reservations'}
-                            onClick={() => handleLinkClick(isServicesPage ? '/#reservations' : '#reservations')}
+                            href="/reservations"
+                            onClick={() => handleLinkClick('/reservations')}
                             className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-linear-to-br from-[#D4AF37] to-[#F59E0B] px-4 py-2.5 text-xs font-bold text-[#0A192F] shadow-lg shadow-amber-500/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-amber-400/40 sm:px-5 sm:text-sm"
                         >
                             {t('nav.bookNow')}
@@ -141,22 +133,20 @@ function Navbar() {
                     <div className="border-t border-white/10 bg-[#0A192F] px-4 pb-6 xl:hidden">
                         <ul className="flex flex-col gap-1 pt-2">
                             {links.map((link) => {
-                                const href = getLinkHref(link)
+                                const href = link.href
 
                                 return (
-                                <li key={link.href}>
-                                    <a
-                                        href={href}
-                                        onClick={() => handleLinkClick(href)}
-                                        className={`block whitespace-nowrap rounded-lg px-3 py-3 ${
-                                            active === href || (isServicesPage && link.key === 'services')
-                                                ? 'bg-white/5 text-amber-300'
-                                                : 'text-white'
-                                        }`}
-                                    >
-                                        {t(`nav.${link.key}`)}
-                                    </a>
-                                </li>
+                                    <li key={link.href}>
+                                        <a
+                                            href={href}
+                                            onClick={() => handleLinkClick(href)}
+                                            className={`block whitespace-nowrap rounded-lg px-3 py-3 ${
+                                                active === href ? 'bg-white/5 text-amber-300' : 'text-white'
+                                            }`}
+                                        >
+                                            {t(`nav.${link.key}`)}
+                                        </a>
+                                    </li>
                                 )
                             })}
                         </ul>

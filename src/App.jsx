@@ -41,7 +41,7 @@ function AppRoutes() {
   const handleServiceBook = (type, event) => {
     event.preventDefault()
     setReservationType(type)
-    navigate('/#reservations')
+    navigate('/reservations')
   }
 
   return (
@@ -65,15 +65,53 @@ function AppRoutes() {
             )}
         />
         <Route
-            path="/services"
-            element={(
-                <>
-                    <main className="pt-20">
-                        <Services standalone onBook={handleServiceBook} />
-                    </main>
-                    <Footer />
-                </>
-            )}
+          path="/services"
+          element={(
+            <>
+              <main className="pt-20">
+                <Services standalone onBook={handleServiceBook} />
+              </main>
+              <Footer />
+            </>
+          )}
+        />
+        <Route
+          path="/packages"
+          element={(
+            <>
+              <main className="pt-20"><Packages /></main>
+              <Footer />
+            </>
+          )}
+        />
+        <Route
+          path="/reservations"
+          element={(
+            <>
+              <main className="pt-20">
+                <Reservations type={reservationType} onTypeChange={setReservationType} />
+              </main>
+              <Footer />
+            </>
+          )}
+        />
+        <Route
+          path="/about"
+          element={(
+            <>
+              <main className="pt-20"><About /></main>
+              <Footer />
+            </>
+          )}
+        />
+        <Route
+          path="/reviews"
+          element={(
+            <>
+              <main className="pt-20"><Reviews /></main>
+              <Footer />
+            </>
+          )}
         />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

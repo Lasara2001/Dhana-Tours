@@ -26,7 +26,7 @@ function Services({ onBook, standalone = false }) {
                             <ServiceCard
                                 service={service}
                                 onBook={onBook}
-                                reservationHref={standalone ? '/#reservations' : '#reservations'}
+                                reservationHref={standalone ? '/reservations' : '#reservations'}
                             />
                         </div>
                     ))}
