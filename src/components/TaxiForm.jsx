@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { FaWhatsapp } from 'react-icons/fa'
+import { FaTelegramPlane, FaWhatsapp } from 'react-icons/fa'
 import FormField, { CheckboxField, inputClass } from './FormField'
 import {
     taxiInitial,
@@ -11,7 +11,7 @@ import {
     todayISO,
     translateError,
 } from '../utils/booking'
-import { whatsappLink } from '../config/site'
+import { telegramLink, whatsappLink } from '../config/site'
 
 function TaxiForm({ idPrefix = 'taxi' }) {
     const { t } = useTranslation()
@@ -30,7 +30,10 @@ function TaxiForm({ idPrefix = 'taxi' }) {
         setErrors(found)
         if (Object.keys(found).length > 0) return // stop if there are errors
 
-        window.open(whatsappLink(buildTaxiMessage(values)), '_blank', 'noopener,noreferrer')
+        const message = buildTaxiMessage(values)
+        const channel = e.nativeEvent.submitter?.value || 'whatsapp'
+        const link = channel === 'telegram' ? telegramLink(message) : whatsappLink(message)
+        window.open(link, '_blank', 'noopener,noreferrer')
     }
 
     return (
@@ -226,13 +229,26 @@ function TaxiForm({ idPrefix = 'taxi' }) {
                 />
             </FormField>
 
-            <button
-                type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 font-semibold text-navy transition-colors hover:bg-gold-light"
-            >
-                <FaWhatsapp className="text-lg" />
-                {t('booking.taxi.submit')}
-            </button>
+            <div className="grid gap-3 sm:grid-cols-2">
+                <button
+                    type="submit"
+                    name="channel"
+                    value="whatsapp"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-green-700 px-5 py-3 font-semibold text-white transition-colors hover:bg-green-600"
+                >
+                    <FaWhatsapp className="text-lg" />
+                    {t('booking.taxi.submitWhatsapp')}
+                </button>
+                <button
+                    type="submit"
+                    name="channel"
+                    value="telegram"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-sky-500"
+                >
+                    <FaTelegramPlane className="text-lg" />
+                    {t('booking.taxi.submitTelegram')}
+                </button>
+            </div>
         </form>
     )
 }

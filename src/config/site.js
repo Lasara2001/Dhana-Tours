@@ -15,7 +15,7 @@ export const SITE = {
 
     // Leave a link empty ('') to hide that icon in the footer
     socials: {
-        facebook: 'Dhana Tours',
+        facebook: 'https://www.facebook.com/share/1FhghR3FFn/',
         instagram: '',
         telegram: 'https://t.me/TravelWith_Dhana',
     },
@@ -25,4 +25,11 @@ export const SITE = {
 export function whatsappLink(message) {
     const cleanNumber = SITE.whatsappNumber.replace(/\D/g, '')
     return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`
+}
+
+// Opens the configured Telegram chat with the booking message drafted.
+export function telegramLink(message) {
+    const url = new URL(SITE.socials.telegram)
+    url.searchParams.set('text', message)
+    return url.toString()
 }

@@ -263,7 +263,7 @@
     "reservations": {
         "tag": "Reservations",
         "title": "Book Your Sri Lanka Journey",
-        "subtitle": "Choose a private tour or taxi transfer, share your travel details, and send your request directly to us on WhatsApp."
+        "subtitle": "Choose a private tour or taxi transfer, share your travel details, and send your request directly to us via WhatsApp or Telegram."
     },
     "footer": {
         "quickLinks": "Quick Links",
@@ -307,7 +307,8 @@
             "returnDate": "Return date",
             "returnTime": "Return time",
             "notesPlaceholder": "Flight number, special requests...",
-            "submit": "Send Taxi Request on WhatsApp"
+            "submitWhatsapp": "Send via WhatsApp",
+            "submitTelegram": "Send via Telegram"
         },
         "tour": {
             "tour": "Tour",
@@ -318,7 +319,8 @@
             "pickup": "Pickup location",
             "pickupPlaceholder": "Hotel, city or airport",
             "notesPlaceholder": "Interests, places to include, special requests...",
-            "submit": "Send Tour Request on WhatsApp"
+            "submitWhatsapp": "Send via WhatsApp",
+            "submitTelegram": "Send via Telegram"
         },
         "errors": {
             "nameRequired": "Please enter your name.",
