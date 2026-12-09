@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FaStar, FaQuoteLeft, FaWhatsapp } from 'react-icons/fa'
 import { reviews } from '../data/reviews'
-import { whatsappLink } from '../config/site'
+import { SITE, whatsappLink } from '../config/site'
 
 const LONG_TEXT = 260
 
@@ -124,8 +124,12 @@ function Reviews() {
                     </div>
 
                     {reviews.length > 0 && (
-                        <div
-                            className="review-rating-card reveal-stagger mx-auto flex items-center gap-4 rounded-full border border-[#DCE7DE] bg-white px-5 py-3 shadow-sm lg:mx-0"
+                        <a
+                            href={SITE.googleReviewsUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={t('reviews.googleReviews')}
+                            className="review-rating-card reveal-stagger mx-auto flex items-center gap-4 rounded-full border border-[#DCE7DE] bg-white px-5 py-3 shadow-sm transition-colors hover:border-[#B49A58] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#92722A] lg:mx-0"
                             data-reveal
                         >
                             <span className="font-heading text-3xl font-bold text-[#173B30]">
@@ -137,7 +141,7 @@ function Reviews() {
                                     {t('reviews.ratingLabel')}
                                 </span>
                             </div>
-                        </div>
+                        </a>
                     )}
                 </div>
 
