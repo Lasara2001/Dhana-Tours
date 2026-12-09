@@ -32,7 +32,7 @@ function ReviewCard({ review }) {
     const isLong = text.length > LONG_TEXT
 
     return (
-        <article className="review-card group reveal-stagger relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#DCE7DE] bg-white p-6 text-[#173B30] shadow-[0_8px_24px_rgba(23,59,48,0.06)]">
+        <article className="review-card group reveal-stagger relative flex h-full flex-col overflow-hidden rounded-2xl border p-6 text-[#173B30]">
 
             <div className="flex items-center justify-between gap-4 border-b border-[#E8EEE9] pb-4">
                 <div>
@@ -129,7 +129,7 @@ function Reviews() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={t('reviews.googleReviews')}
-                            className="review-rating-card reveal-stagger mx-auto flex items-center gap-4 rounded-full border border-[#DCE7DE] bg-white px-5 py-3 shadow-sm transition-colors hover:border-[#B49A58] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#92722A] lg:mx-0"
+                            className="review-rating-card reveal-stagger mx-auto flex items-center gap-4 rounded-full border px-5 py-3 transition-colors hover:border-[#B49A58] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#92722A] lg:mx-0"
                             data-reveal
                         >
                             <span className="font-heading text-3xl font-bold text-[#173B30]">
@@ -151,7 +151,10 @@ function Reviews() {
                             <div
                                 key={review.id}
                                 data-reveal
-                                style={{ transitionDelay: `${index * 80}ms` }}
+                                style={{
+                                    transitionDelay: `${index * 80}ms`,
+                                    '--review-card-delay': `${index * 80}ms`,
+                                }}
                             >
                                 <ReviewCard review={review} />
                             </div>
@@ -159,7 +162,7 @@ function Reviews() {
                     </div>
                 ) : (
                     <div
-                        className="mx-auto mt-12 max-w-2xl rounded-2xl border border-[#DCE7DE] bg-white p-8 text-center shadow-sm"
+                        className="review-empty-card mx-auto mt-12 max-w-2xl rounded-2xl border p-8 text-center"
                         data-reveal
                     >
                         <p className="text-[#52665A]">{t('reviews.emptyText')}</p>
